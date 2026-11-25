@@ -12,7 +12,7 @@
   conf_level = 0.95,
   bootreps = 4000,
   print_auc = TRUE,
-  partial_auc = c(0.8, 1),
+  partial_auc = c(0.9, 1),
   partial_auc_focus = c("sensitivity", "specificity"),
   partial_auc_correct = TRUE,
   type = c("l", "S")

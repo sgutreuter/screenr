@@ -3,7 +3,9 @@
 ##
 ##      Package: screenr
 ##
-##  Description: S3 methods for confint of screenr objects
+##  Description: S3 methods for confint of screenr objects:
+##               confint.logreg_screenr
+##               confint.gee_screenr
 ##
 ##       Author: Steve Gutreuter
 ##               sgutreuter@gmail.com
@@ -45,14 +47,14 @@
 #' @importFrom stats confint
 #' @export
 confint.logreg_screenr <- function(object, ..., intercept =  TRUE, or = FALSE,
-                                conf_level =  0.95, digits = 4){
+                                conf_level =  0.95, digits = 4) {
     coef_ <- object[["ModelFit"]][["coefficients"]]
     plci_ <- confint(get_what(object, what = "ModelFit"), level = conf_level)
-    if(intercept == FALSE){
+    if(intercept == FALSE) {
         coef_ <- coef_[-1]
         plci_ <- plci_[-1, ]
         }
-    if(or == TRUE ){
+    if(or == TRUE ) {
         coef_ <- exp(coef_)
         plci_ <- exp(plci_)
     }
@@ -64,36 +66,6 @@ confint.logreg_screenr <- function(object, ..., intercept =  TRUE, or = FALSE,
     result
 }
 
-
-## Function confint.geeglm
-##
-#' An S3 Method to Compute Confidence Limits from \code{geepack::geeglm} Objects.
-#'
-#' @description \code{confint.geeglm} returns the logistic model coefficients
-#' estimates and their  normal-theory Wald-type confidence
-#' limits from objects produced by \code{geepack::geeglm}.
-#'
-#' @param object an object of class \code{geeglm}.
-#'
-#' @param conf_level confidence level in (0, 1).
-#'
-#' @param ... optional arguments passed to \code{predict} methods.
-#'
-#' @return \code{confint.geeglm} returns a dataframe containing the estimated
-#' model coefficients and their lower and upper confidence limits, \code{lcl}
-#' and \code{ucl}, respectively.
-#'
-#' @importFrom stats qnorm coef
-#' @export
-confint.geeglm <- function(object, ..., conf_level = 0.95) {
-    x <- coef(summary(object))
-    qn <- qnorm((1 + conf_level) / 2)
-    result <- data.frame(covariate = rownames(x),
-                         estimate = x$Estimate,
-                         lcl = x$Estimate - qn * x$Std.err,
-                         ucl = x$Estimate + qn * x$Std.err)
-    result
-}
 
 
 ## Function confint.gee_screenr
@@ -121,28 +93,34 @@ confint.geeglm <- function(object, ..., conf_level = 0.95) {
 #' @param ... optional arguments passed to \code{predict} methods.
 #'
 #' @return \code{confint.gee_screenr} returns a dataframe containing the
-#' estimated coefficients (or odds ratios) and their Wald-type
+#' coefficient estimates (or odds ratios) and their Wald-type
 #' lower and upper confidence limits (lcl and ucl, respectively).
 #'
 #' @examples
 #' attach(uniobj3)
 #' confint(uniobj3, or = TRUE)
 #'
-#' @importFrom stats confint
+#' @importFrom stats qnorm vcov
 #' @export
 confint.gee_screenr <- function(object, ..., intercept =  TRUE, or = FALSE,
-                                conf_level =  0.95, digits = 4){
-    x <- confint(get_what(object, what = "ModelFit"), conf_level = conf_level)
-    if(intercept == FALSE){
-        x <- x[-1, ]
-        }
-    if(or == TRUE ){
-        x$estimate <- exp(x$estimate)
-        x$lcl <- exp(x$lcl)
-        x$ucl <- exp(x$ucl)
+                                conf_level =  0.95, digits = 4) {
+    mf <- get_what(object, what = "ModelFit")
+    estimate <- coef(mf)
+    se  <- sqrt(diag(vcov(mf)))
+    z <- qnorm(1 - ((1 - conf_level) / 2))
+    if (intercept == FALSE){
+        estimate <- estimate[-1]
+        se <- se[-1]
     }
-    x$estimate <- round(x$estimate, digits = digits)
-    x$lcl <- round(x$lcl, digits = digits)
-    x$ucl <- round(x$ucl, digits = digits)
-    x
+    lcl <- estimate - z * se
+    ucl <-  estimate + z * se
+    if (or == TRUE ){
+        estimate <- exp(estimate)
+        lcl <- exp(lcl)
+        ucl <- exp(ucl)
+    }
+    estimate <- round(estimate, digits = digits)
+    lcl <- round(lcl, digits = digits)
+    ucl <- round(ucl, digits = digits)
+    data.frame(estimate = estimate, lcl = lcl, ucl = ucl)
 }

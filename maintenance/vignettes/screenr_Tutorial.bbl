@@ -1,0 +1,44 @@
+\begin{thebibliography}{1}
+
+\bibitem{Clemens+al2020}
+Clemens SL, Macneal KD, Alons CL, Cohn JE.
+\newblock Screening algorithms to reduce burden of pediatric {HIV} testing: {A}
+  systematic review and meta-analysis.
+\newblock The Pediatric Infectious Disease Journal. 2020;39(10):e303--e309.
+
+\bibitem{Hastie+al2009}
+Hastie T, Tibshirani R, Friedman J.
+\newblock The Elements of Statistical Learning.
+\newblock New York: Springer; 2009.
+
+\bibitem{Park+Hastie2007}
+Park MY, Hastie T.
+\newblock L1-regularization path algorithm for generalized linear models.
+\newblock Journal of the Royal Statistical Society, Series B.
+  2007;69(4):659--677.
+
+\bibitem{Fawcett2006}
+Fawcett T.
+\newblock An introduction to ROC analysis.
+\newblock Pattern Recognition Letters. 2006;27(8):861--874.
+
+\bibitem{Streiner+Cairney2007}
+Streiner DL, Cairney J.
+\newblock What’s under the {ROC}? {A}n introduction to receiver operating
+  characteristics curves.
+\newblock The Canadian Journal of Psychiatry. 2007;52(2):121--128.
+
+\bibitem{Robin+al2011}
+Robin X, Turck N, Hainard A, Tiberti N, Lisacek F, Sanchez JC, et~al.
+\newblock {pROC}: an open-source package for {R} and {S+} to analyze and
+  compare {ROC} curves.
+\newblock BMC Bioinformatics. 2011;12(77):1--8.
+
+\bibitem{Teferi+al2022}
+Teferi W, Gutreuter S, Bekele A, Ahmed J, Ayalew J, Gross J, et~al.
+\newblock Adapting strategies for effective and efficient pediatric {HIV} case
+  finding: {R}isk screening tool for testing children presenting at high-risk
+  entry points.
+\newblock BMC Infectious Diseases. 2022;22:480.
+
+\end{thebibliography}

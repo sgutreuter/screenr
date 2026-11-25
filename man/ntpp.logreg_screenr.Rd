@@ -2,12 +2,14 @@
 % Please edit documentation in R/ntpp-methods.R
 \name{ntpp.logreg_screenr}
 \alias{ntpp.logreg_screenr}
+\alias{ntpp.gee_screenr}
 \title{An S3 Method to Compute the Ratio of Total Tests to Positive Results}
 \usage{
 \method{ntpp}{logreg_screenr}(object, ..., type = c("cvResults", "isResults"), prev = NULL)
 }
 \arguments{
-\item{object}{a \code{logreg_screenr}-class object produced by \code{logreg_screenr}.}
+\item{object}{a \code{logreg_screenr}-class object produced by
+\code{logreg_screenr} or \code{gee_screenr}.}
 
 \item{...}{optional arguments to \code{ntpp} methods.}
 

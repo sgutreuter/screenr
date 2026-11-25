@@ -1,85 +1,74 @@
-coef.lasso_screenr      An S3 Method to Extract Coefficients from
-                        'lasso_screenr' Objects
-coef.logreg_screenr     An S3 Method to Extract Coefficients from
-                        'logreg_screenr' Objects
-confint.gee_screenr     An S3 Method to Compute Confidence Limits from
-                        'gee_screenr' Objects
-confint.geeglm          An S3 Method to Compute Confidence Limits from
-                        'geepack::geeglm' Objects.
-confint.logreg_screenr
-                        An S3 Method to Compute Confidence Limits from
-                        'logreg_screenr' Objects
-easy_tool               Simplifying Screening from 'lasso_screenr',
-                        'logreg_screenr' and 'gee_screenr' Objects
-gee_screenr             Fitting Screening Tools Using GEE Estimation of
-                        Logistic Models
-get_what                S3 Methods for Extraction of Object Components
-get_what.easy_tool      An S3 Method for Extraction of Components from
-                        'easy_tool' Objects
-get_what.lasso_screenr
-                        An S3 Method for Extraction of Components from
-                        'lasso_screenr' Objects
-get_what.logreg_screenr
-                        An S3 Method for Extraction of Components from
-                        'logreg_screenr' Objects
-get_what.simple_screenr
-                        An S3 Method for Extraction of Components from
-                        'simple_screenr' Objects
-inverse_link            Compute the Inverses of Binomial Link Functions
-lasso_screenr           Fitting Screening Tools Using Lasso-Like
-                        Regularization of Logistic Models
-logreg_screenr          Fitting Screening Tools Using Ordinary Logistic
-                        Models
-nnt_                    Compute the Ratio of Total Tests Performed Per
-                        Postive Result
-ntpp                    An S3 Method to Compute the Ratio of Total
-                        Tests to Positive Results
-ntpp.data.frame         An S3 Method to Compute the Ratio of Total
-                        Tests to Positive Results
-ntpp.default            An S3 Method to Compute the Ratio of Total
-                        Tests to Positive Results
-ntpp.easy_tool          An S3 Method to Compute the Ratio of Total
-                        Tests to Positive Results
-ntpp.lasso_screenr      An S3 Method to Compute the Ratio of Total
-                        Tests to Positive Results
-ntpp.logreg_screenr     An S3 Method to Compute the Ratio of Total
-                        Tests to Positive Results
-ntpp.simple_screenr     An S3 Method to Compute the Ratio of Total
-                        Tests to Positive Results
-plot.easy_tool          An S3 Method to Plot ROC Curves
-plot.lasso_screenr      An S3 Method to Plot ROC Curves
-plot.logreg_screenr     An S3 Method to Plot ROC Curves
-plot.simple_screenr     An S3 Method to Plot ROC Curves
-predict.easy_tool       An S3 Method to Compute Simplified Screening
-                        Scores
-predict.lasso_screenr   An S3 Method to Compute Predicted Probabilities
-                        of Positive Test Results
-predict.logreg_screenr
-                        An S3 Method to Compute Predicted Probabilities
-                        of Positive Test Results
-print.easy_tool         An S3 Print Method for 'screenr' Objects
-print.lasso_screenr     An S3 Print Method for 'screenr' Objects
-print.logreg_screenr    An S3 Print Method for 'screenr' Objects
-print.simple_screenr    An S3 Print Method for 'screenr' Objects
-rescale_to_int          Rescale Positive Vectors or Matrices to
-                        Integers
-roc_ci                  Compute Bootstrap Confidence Limits for
-                        Sensitivities and Specificities
-screenr                 screenr Package
-se_sp_max               Return a Simplified Dataframe of Sensitivity
-                        and Specificity
-sens_spec_plus          Compute Sensitivity, Specificity and a Few
-                        Friends
-simple_screenr          An Overly Simple Approach to Test Screening
-summary.easy_tool       An S3 Summary Method for 'screenr' Objects
-summary.gee_screenr     An S3 Summary Method for 'screenr' Objects
-summary.lasso_screenr   An S3 Summary Method for 'screenr' Objects
-summary.logreg_screenr
-                        An S3 Summary Method for 'screenr' Objects
-summary.simple_screenr
-                        An S3 Summary Method for 'screenr' Objects
-unicorns                UIV Testing Training Data on Unicorns
-uniobj1                 A 'lasso_screenr object'
-uniobj2                 A 'logreg_screenr object'
-uniobj3                 A 'gee_screenr object'
-val_data                UIV Test Validation Data on Unicorns
+coef.lasso_screenr            An S3 Method to Extract Coefficients from 'lasso_screenr'
+                              Objects
+coef.logreg_screenr           An S3 Method to Extract Coefficients from 'logreg_screenr'
+                              Objects
+confint.gee_screenr           An S3 Method to Compute Confidence Limits from
+                              'gee_screenr' Objects
+confint.geeglm                An S3 Method to Compute Confidence Limits from
+                              'geepack::geeglm' Objects.
+confint.logreg_screenr        An S3 Method to Compute Confidence Limits from
+                              'logreg_screenr' Objects
+easy_tool                     Simplifying Screening from 'lasso_screenr',
+                              'logreg_screenr' and 'gee_screenr' Objects
+gee_screenr                   Fitting Screening Tools Using GEE Estimation of Logistic
+                              Models
+get_what                      S3 Methods for Extraction of Object Components
+get_what.easy_tool            An S3 Method for Extraction of Components from 'easy_tool'
+                              Objects
+get_what.lasso_screenr        An S3 Method for Extraction of Components from
+                              'lasso_screenr' Objects
+get_what.logreg_screenr       An S3 Method for Extraction of Components from
+                              'logreg_screenr' Objects
+get_what.simple_screenr       An S3 Method for Extraction of Components from
+                              'simple_screenr' Objects
+inverse_link                  Compute the Inverses of Binomial Link Functions
+lasso_screenr                 Fitting Screening Tools Using Lasso-Like Regularization of
+                              Logistic Models
+logreg_screenr                Fitting Screening Tools Using Ordinary Logistic Models
+nnt_                          Compute the Ratio of Total Tests Performed Per Postive
+                              Result
+ntpp                          An S3 Method to Compute the Ratio of Total Tests to
+                              Positive Results
+ntpp.data.frame               An S3 Method to Compute the Ratio of Total Tests to
+                              Positive Results
+ntpp.default                  An S3 Method to Compute the Ratio of Total Tests to
+                              Positive Results
+ntpp.easy_tool                An S3 Method to Compute the Ratio of Total Tests to
+                              Positive Results
+ntpp.lasso_screenr            An S3 Method to Compute the Ratio of Total Tests to
+                              Positive Results
+ntpp.logreg_screenr           An S3 Method to Compute the Ratio of Total Tests to
+                              Positive Results
+ntpp.simple_screenr           An S3 Method to Compute the Ratio of Total Tests to
+                              Positive Results
+plot.easy_tool                An S3 Method to Plot ROC Curves
+plot.lasso_screenr            An S3 Method to Plot ROC Curves
+plot.logreg_screenr           An S3 Method to Plot ROC Curves
+plot.simple_screenr           An S3 Method to Plot ROC Curves
+predict.easy_tool             An S3 Method to Compute Simplified Screening Scores
+predict.lasso_screenr         An S3 Method to Compute Predicted Probabilities of Positive
+                              Test Results
+predict.logreg_screenr        An S3 Method to Compute Predicted Probabilities of Positive
+                              Test Results
+print.easy_tool               An S3 Print Method for 'screenr' Objects
+print.lasso_screenr           An S3 Print Method for 'screenr' Objects
+print.logreg_screenr          An S3 Print Method for 'screenr' Objects
+print.simple_screenr          An S3 Print Method for 'screenr' Objects
+rescale_to_int                Rescale Positive Vectors or Matrices to Integers
+roc_ci                        Compute Bootstrap Confidence Limits for Sensitivities and
+                              Specificities
+screenr                       screenr Package
+se_sp_max                     Return a Simplified Dataframe of Sensitivity and
+                              Specificity
+sens_spec_plus                Compute Sensitivity, Specificity and a Few Friends
+simple_screenr                An Overly Simple Approach to Test Screening
+summary.easy_tool             An S3 Summary Method for 'screenr' Objects
+summary.gee_screenr           An S3 Summary Method for 'screenr' Objects
+summary.lasso_screenr         An S3 Summary Method for 'screenr' Objects
+summary.logreg_screenr        An S3 Summary Method for 'screenr' Objects
+summary.simple_screenr        An S3 Summary Method for 'screenr' Objects
+unicorns                      UIV Testing Training Data on Unicorns
+uniobj1                       A 'lasso_screenr object'
+uniobj2                       A 'logreg_screenr object'
+uniobj3                       A 'gee_screenr object'
+val_data                      UIV Test Validation Data on Unicorns

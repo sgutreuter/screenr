@@ -31,7 +31,7 @@ intervals. Default: 0.95.}
 }
 \value{
 \code{confint.gee_screenr} returns a dataframe containing the
-estimated coefficients (or odds ratios) and their Wald-type
+coefficient estimates (or odds ratios) and their Wald-type
 lower and upper confidence limits (lcl and ucl, respectively).
 }
 \description{

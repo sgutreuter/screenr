@@ -3,7 +3,11 @@
 ##
 ##      Package: screenr
 ##
-##  Description: S3 methods for printing screenr objects
+##  Description: S3 methods for printing screenr objects:
+##               print.easy_tool
+##               print.lasso_screenr
+##               print.logreg_screenr
+##               print.simple_screenr
 ##
 ##       Author: Steve Gutreuter
 ##               sgutreuter@gmail.com
@@ -62,8 +66,8 @@ print.lasso_screenr <- function(x, ...){
 ##
 #' An S3 Print Method for \code{screenr} Objects
 #'
-#' @description \code{print.logreg_screenr} is a print method for
-#' \code{logreg_screenr}-class objects.
+#' @description \code{print.logreg_screenr} is a print method for objects
+#' produced by \code{logreg_screenr} or \code{gee_screenr}.
 #'
 #' @param x an object of class \code{logreg_screenr}.
 #'
@@ -74,6 +78,8 @@ print.lasso_screenr <- function(x, ...){
 #' @return
 #' Nothing. Thresholds, specificities and sensitivities are printed as a
 #' side effect.
+#'
+#' @aliases print.gee_screenr
 #'
 #' @examples
 #' attach(uniobj2)

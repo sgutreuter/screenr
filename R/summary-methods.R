@@ -3,7 +3,12 @@
 ##
 ##      Package: screenr
 ##
-##  Description: S3 methods for summary of screenr objects
+##  Description: S3 methods for summary of screenr objects:
+##               summary.easy_tool
+##               summary.lasso_screenr
+##               summary.logreg_screenr
+##               summary.gee_screenr
+##               summary.simple_screenr
 ##
 ##       Author: Steve Gutreuter
 ##               sgutreuter@gmail.com
@@ -28,7 +33,7 @@
 #' summary(uniobj1)
 #' @import pROC
 #' @export
-summary.easy_tool <- function(object, ...){
+summary.easy_tool <- function(object, ...) {
     cat("\nCall:\n")
     print(object$Call)
     cat("\nRescaled question weights:\n")
@@ -59,7 +64,7 @@ summary.easy_tool <- function(object, ...){
 #' attach(uniobj1)
 #' summary(uniobj1)
 #' @export
-summary.lasso_screenr <- function(object, ...){
+summary.lasso_screenr <- function(object, ...) {
     res <- object$Summary
     res
 }
@@ -85,12 +90,12 @@ summary.lasso_screenr <- function(object, ...){
 #' attach(uniobj2)
 #' summary(uniobj2)
 #' @export
-summary.logreg_screenr <- function(object, ..., diagnostics = FALSE){
+summary.logreg_screenr <- function(object, ..., diagnostics = FALSE) {
     cat("Call:\n")
     print(object$Call)
     cat("\n\nLogistic regression model summary:\n")
     print(summary(object$ModelFit))
-    if(diagnostics) plot(object$ModelFit)
+    if (diagnostics) plot(object$ModelFit)
     cat("\nPrevalence (In-sample prevalence of condition):\n")
     print(object$Prevalence)
     cat("\nReceiver Operating Characteristics:\n")
@@ -123,12 +128,12 @@ summary.logreg_screenr <- function(object, ..., diagnostics = FALSE){
 #' attach(uniobj2)
 #' summary(uniobj2)
 #' @export
-summary.gee_screenr <- function(object, ..., diagnostics = FALSE){
+summary.gee_screenr <- function(object, ..., diagnostics = FALSE) {
     cat("Call:\n")
     print(object$Call)
     cat("\n\nLogistic regression model summary:\n")
     print((summary(object$ModelFit))$coefficients)
-    if(diagnostics) plot(object$ModelFit)
+    if (diagnostics) plot(object$ModelFit)
     cat("\nPrevalence (In-sample prevalence of condition):\n")
     print(object$Prevalence)
     cat("\nReceiver Operating Characteristics:\n")
@@ -161,7 +166,7 @@ summary.gee_screenr <- function(object, ..., diagnostics = FALSE){
 #'                             data = unicorns)
 #' summary(toosimple)
 #' @export
-summary.simple_screenr <- function(object, ...){
+summary.simple_screenr <- function(object, ...) {
     cat("Call:\n")
     print(object$Call)
     cat("\nPrevalence (In-sample prevalence of condition):\n")

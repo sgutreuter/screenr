@@ -16,8 +16,9 @@
 #' @keywords datasets
 #'
 #' @format
-#' A data frame with eight columns:
+#' A data frame with ten columns:
 #' \describe{
+#' \item{\code{clinic}}{Source clinic}
 #' \item{\code{ID}}{Patient ID}
 #' \item{\code{Q1}}{Response to screening question 1 (0 = "no", 1 = "yes")}
 #' \item{\code{Q2}}{Response to screening question 2 (0 = "no", 1 = "yes")}

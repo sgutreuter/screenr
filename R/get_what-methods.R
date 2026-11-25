@@ -4,6 +4,11 @@
 ##      Package: screenr
 ##
 ##  Description: S3 methods for extraction of object components
+##               get_what
+##               get_what.easy_tool
+##               get_what.lasso_screenr
+##               get_what.logreg_screenr
+##               get_what.simple_screenr
 ##
 ##       Author: Steve Gutreuter
 ##               sgutreuter@gmail.com
@@ -55,7 +60,7 @@ get_what <- function(from, what, ...) {
 #' confidence intervals for \code{what =} \verb{"ROCci"}. Default: 4000.
 #'
 #' @param se_min minimum value of sensitivity printed for
-#' \code{what =} \verb{ROCci}.  Default: 0.8.
+#' \code{what =} \verb{ROCci}.  Default: 0.9.
 #'
 #' @param ... optional arguments to \code{get_what} methods.
 #'
@@ -92,7 +97,7 @@ get_what <- function(from, what, ...) {
 #' }
 #' @export
 get_what.easy_tool <- function(from = NULL, what = NULL, ..., bootreps = 4000,
-                             conf_level = 0.95, se_min = 0.8){
+                             conf_level = 0.95, se_min = 0.9) {
     if(!what %in% c("QuestionWeights", "Call", "ROC", "ROCci", "Scores"))
         stop("what must be one of 'QuestionWeights', 'Call', 'ROC', 'ROCci', 'Scores'")
     res <- from[[what]]
@@ -130,7 +135,7 @@ get_what.easy_tool <- function(from = NULL, what = NULL, ..., bootreps = 4000,
 #' confidence intervals for \code{what =} \verb{"ROCci"}. Default: 4000.
 #'
 #' @param se_min minimum value of sensitivity printed for
-#' \code{what =} \verb{ROCci}.  Default: 0.8.
+#' \code{what =} \verb{ROCci}.  Default: 0.9.
 #'
 #' @param ... optional arguments to \code{get_what} methods.
 #'
@@ -171,8 +176,9 @@ get_what.lasso_screenr <- function(from = NULL,
                                    what = c("glmpathObj", "ROCci", "cvROC", "isROC"),
                                    ...,
                                    model = c("minAIC", "minBIC"),
-                                   conf_level = 0.95, bootreps =  4000,
-                                   se_min = 0.8){
+                                   conf_level = 0.95,
+                                   bootreps =  4000,
+                                   se_min = 0.9) {
     what  <- match.arg(what)
     model = match.arg(model)
     if(what == "glmpathObj") {
@@ -215,7 +221,7 @@ get_what.lasso_screenr <- function(from = NULL,
 #' confidence intervals for \code{what =} \verb{"ROCci"}. Default: 4000.
 #'
 #' @param se_min minimum value of sensitivity printed for
-#' \code{what =} \verb{ROCci}. Default: 0.8.
+#' \code{what =} \verb{ROCci}. Default: 0.9.
 #'
 #' @param ... optional arguments to \code{get_what} methods.
 #'
@@ -253,7 +259,8 @@ get_what.logreg_screenr <- function(from = NULL,
                                     what = c("ModelFit", "ROCci", "cvROC", "isROC"),
                                     ...,
                                     conf_level = 0.95,
-                                    bootreps =  4000, se_min = 0.8) {
+                                    bootreps =  4000,
+                                    se_min = 0.9) {
     what <- match.arg(what)
     if(what == "ModelFit") {
         res <- from[[what]]

@@ -17,6 +17,7 @@
 #' \code{gee_screenr} is a convenience function which integrates GEE estimation
 #' of logsitic models, \emph{k}-fold  cross-validation and estimation of the
 #' receiver-operating characteristic. GEE estimation accommodates cluster sampling.
+#' In practice, it matters little.
 #'
 #' @param formula an object of class \code{stats::formula} defining the
 #' testing outcome and predictor covariates, which is passed to \code{stats::glm()}.
@@ -44,7 +45,7 @@
 #' form \code{c(left, right)} where left and right are numbers in the interval
 #' [0, 1] specifying the endpoints for computation of the partial area under the
 #' ROC curve (pAUC). The total AUC is computed if \code{partial_auc} = \verb{FALSE}.
-#' Default: \code{c(0.8, 1.0)}.
+#' Default: \code{c(0.9, 1.0)}.
 #'
 #' @param partial_auc_focus one of \verb{"sensitivity"} or \verb{specificity},
 #' specifying for which the pAUC should be computed.  \code{partial_auc_focus} is
@@ -135,12 +136,8 @@
 #' \dontrun{
 #' library(dplyr)
 #' data(unicorns)
-#' ## Add a contrived cluster identifier (25 clusters) for demonstration only:
-#' uniclus <- unicorns %>%
-#'    mutate(cluster = sample(1:25, size = dim(unicorns)[1], replace = TRUE))
-#' ## Use gee_screenr:
-#' uniobj3 <- gee_screenr(testresult ~ Q1 + Q2 + Q3 + Q5 + Q6 + Q7, id = cluster,
-#'                        data = uniclus, link = "logit", Nfolds = 10)
+#' uniobj3 <- gee_screenr(testresult ~ Q1 + Q2 + Q3 + Q5 + Q6 + Q7, id = clinic,
+#'                        data = unicorns, link = "logit", Nfolds = 10)
 #' class(uniobj3)
 #' methods(class = class(uniobj3)[1])
 #' methods(class = class(uniobj3)[2])
@@ -156,12 +153,12 @@ gee_screenr <- function(formula,
                         link = c("logit", "cloglog", "probit"),
                         corstr = c("independence", "exchangeable", "unstructured"),
                         Nfolds = 10,
-                        partial_auc = c(0.8, 1.0),
+                        partial_auc = c(0.9, 1.0),
                         partial_auc_focus = "sensitivity",
                         partial_auc_correct = TRUE,
                         boot_n = 4000, conf_level = 0.95,
                         seed = Sys.time(),
-                        ...){
+                        ...) {
     if(!inherits(formula, "formula")) stop("Specify an model formula")
     if(!is.data.frame(data)) stop("Provide a data frame")
     link <- match.arg(link)
@@ -203,7 +200,7 @@ gee_screenr <- function(formula,
     X_ho <- data.frame(NULL)
     idc <- as.character(substitute(id))
     set.seed(seed)
-    for(i in 1:Nfolds){
+    for(i in 1:Nfolds) {
         xhoj <- data.frame(fold = rep(i, length(holdouts[[i]])),
                            dat[holdouts[[i]],])
         xhoj <- xhoj[ , -which(names(xhoj) %in% c(idc, as.character(formula[2])))]

@@ -7,7 +7,7 @@
 simple_screenr(
   formula,
   data,
-  partial_auc = c(0.8, 1),
+  partial_auc = c(0.9, 1),
   partial_auc_focus = "sensitivity",
   partial_auc_correct = TRUE,
   conf_level = 0.95
@@ -29,7 +29,7 @@ may also be ordinal numeric values.}
 form \code{c(left, right)} where left and right are numbers in the interval
 [0, 1] specifying the endpoints for computation of the partial area under the
 ROC curve (pAUC). The total AUC is computed if \code{partial\_auc} = \verb{FALSE}.
-Default: \code{c(0.8, 1.0)}}
+Default: \code{c(0.9, 1.0)}}
 
 \item{partial_auc_focus}{one of \verb{"sensitivity"} or \verb{specificity},
 specifying for which the pAUC should be computed.  \code{partial.auc.focus} is

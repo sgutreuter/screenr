@@ -2,6 +2,7 @@
 % Please edit documentation in R/plot-methods.R
 \name{plot.logreg_screenr}
 \alias{plot.logreg_screenr}
+\alias{plot.gee_screenr}
 \title{An S3 Method to Plot ROC Curves}
 \usage{
 \method{plot}{logreg_screenr}(
@@ -11,7 +12,7 @@
   conf_level = 0.95,
   bootreps = 4000,
   print_auc = TRUE,
-  partial_auc = c(0.8, 1),
+  partial_auc = c(0.9, 1),
   partial_auc_focus = c("sensitivity", "specificity"),
   partial_auc_correct = TRUE,
   type = c("l", "S")

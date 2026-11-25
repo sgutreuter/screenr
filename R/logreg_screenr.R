@@ -38,7 +38,7 @@
 #' form \code{c(left, right)} where left and right are numbers in the interval
 #' [0, 1] specifying the endpoints for computation of the partial area under the
 #' ROC curve (pAUC). The total AUC is computed if \code{partial_auc} = \verb{FALSE}.
-#' Default: \code{c(0.8, 1.0)}.
+#' Default: \code{c(0.9, 1.0)}.
 #'
 #' @param partial_auc_focus one of \verb{"sensitivity"} or \verb{specificity},
 #' specifying for which the pAUC should be computed.  \code{partial_auc_focus} is
@@ -137,12 +137,12 @@ logreg_screenr <- function(formula,
                            data = NULL,
                            link = c("logit", "cloglog", "probit"),
                            Nfolds = 10,
-                           partial_auc = c(0.8, 1.0),
+                           partial_auc = c(0.9, 1.0),
                            partial_auc_focus = "sensitivity",
                            partial_auc_correct = TRUE,
                            boot_n = 4000, conf_level = 0.95,
                            seed = Sys.time(),
-                           ...){
+                           ...) {
     if(!inherits(formula, "formula")) stop("Specify an model formula")
     if(!is.data.frame(data)) stop("Provide a data frame")
     link <- match.arg(link)

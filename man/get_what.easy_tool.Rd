@@ -10,7 +10,7 @@
   ...,
   bootreps = 4000,
   conf_level = 0.95,
-  se_min = 0.8
+  se_min = 0.9
 )
 }
 \arguments{
@@ -29,7 +29,7 @@ confidence intervals for \code{what =} \verb{"ROCci"}. Default: 4000.}
 \item{conf_level}{(optional) confidence level for \code{what =} \verb{ROCci}.}
 
 \item{se_min}{minimum value of sensitivity printed for
-\code{what =} \verb{ROCci}.  Default: 0.8.}
+\code{what =} \verb{ROCci}.  Default: 0.9.}
 }
 \value{
 \code{get_what.easy_tool} returns (invisibly) the object specified

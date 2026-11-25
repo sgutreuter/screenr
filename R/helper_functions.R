@@ -3,7 +3,13 @@
 ##
 ##      Package: screenr
 ##
-##  Description: Miscellaneous helper functions
+##  Description: Miscellaneous helper functions:
+##               inverse_link
+##               nnt_
+##               rescale_to_int
+##               roc_ci
+##               se_sp_max
+##               sens_spec_plus
 ##
 ##       Author: Steve Gutreuter
 ##               sgutreuter@gmail.com
@@ -48,7 +54,7 @@
 #' ## Note that only the predicted values are returned.
 #' @importFrom stats pnorm
 #' @export
-inverse_link <- function(lp = NULL, link = c("logit", "cloglog", "probit")){
+inverse_link <- function(lp = NULL, link = c("logit", "cloglog", "probit")) {
     link <- match.arg(link)
     if(link == "logit"){
         p <- exp(lp) / (1 + exp(lp))
@@ -128,7 +134,7 @@ nnt_ <- function(dframe) {
 #' rescale_to_int(x, max = 5)
 #' @importFrom scales rescale
 #' @export
-rescale_to_int <- function(x, max, colwise = TRUE){
+rescale_to_int <- function(x, max, colwise = TRUE) {
     if(any(x < 0) | max <= 0) stop("Elements of x must be non-negative")
     if(!(is.vector(x) | is.matrix(x))) stop("x must be a vector or matrix")
     if(is.matrix(x)) {
@@ -247,7 +253,7 @@ se_sp_max <- function(object) {
 #' @param conf_level confidence level, a numeric value between 0 and 1.
 #' Default: 0.95.
 #'
-#' @return \code{sens_spec_plus} returns a list containing components
+#' @return \code{sens_spec_plus} returns a table containing components
 #' \code{table} and \code{ests}:
 #' \describe{
 #' \item{\code{table}}{a 2 x 2 table which is the anti-transpose of the
@@ -270,7 +276,7 @@ se_sp_max <- function(object) {
 sens_spec_plus <- function(test = NULL, gold = NULL,
                            method = c("exact", "jeffreys", "wilson", "agresti",
                                       "clopper-pearson"),
-                           conf_level =  0.95){
+                           conf_level =  0.95) {
     if(!all((test %in% c(0, 1)) | is.na(test)))
         stop("Values of test must be 0, 1 or NA")
     if(!all((gold %in% c(0, 1)) | is.na(gold)))

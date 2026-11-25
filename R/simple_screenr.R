@@ -30,7 +30,7 @@
 #' form \code{c(left, right)} where left and right are numbers in the interval
 #' [0, 1] specifying the endpoints for computation of the partial area under the
 #' ROC curve (pAUC). The total AUC is computed if \code{partial\_auc} = \verb{FALSE}.
-#' Default: \code{c(0.8, 1.0)}
+#' Default: \code{c(0.9, 1.0)}
 #'
 #' @param partial_auc_focus one of \verb{"sensitivity"} or \verb{specificity},
 #' specifying for which the pAUC should be computed.  \code{partial.auc.focus} is
@@ -90,10 +90,11 @@
 #' @import pROC
 #' @importFrom stats model.response
 #' @export
-simple_screenr <- function(formula, data, partial_auc = c(0.8, 1.0),
+simple_screenr <- function(formula, data,
+                           partial_auc = c(0.9, 1.0),
                           partial_auc_focus = "sensitivity",
                           partial_auc_correct = TRUE,
-                          conf_level = 0.95){
+                          conf_level = 0.95) {
     warning("WARNING! WARNING! WARNING! simple_screenr is suboptimal and is provided only for comparison with other methods.")
     mf <- match.call(expand.dots = FALSE)
     call <- match.call( )

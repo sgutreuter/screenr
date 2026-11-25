@@ -2,13 +2,14 @@
 % Please edit documentation in R/predict-methods.R
 \name{predict.logreg_screenr}
 \alias{predict.logreg_screenr}
+\alias{predict.gee_screenr}
 \title{An S3 Method to Compute Predicted Probabilities of Positive Test Results}
 \usage{
 \method{predict}{logreg_screenr}(object = NULL, ..., newdata = NULL)
 }
 \arguments{
 \item{object}{an object of class \code{logreg_screenr} produced by
-\code{`logreg_screenr`}.}
+\code{`logreg_screenr`} or \code{`gee_screenr`}.}
 
 \item{...}{optional arguments to \code{predict} methods.}
 
@@ -37,4 +38,5 @@ new_corns <- data.frame(ID = c("Alice D.", "Bernie P."),
                         Q7 = c(0, 1))
 ## Predict the probabilities of testing positive for the new subjects
 print(predict(uniobj2, newdata = new_corns))
+
 }

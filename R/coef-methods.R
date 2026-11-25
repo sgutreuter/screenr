@@ -3,7 +3,9 @@
 ##
 ##      Package: screenr
 ##
-##  Description: S3 methods for coef of screenr objects
+##  Description: S3 methods for coef of screenr objects:
+##               coef.lasso_screenr
+##               coef.logreg_screenr
 ##
 ##       Author: Steve Gutreuter
 ##               sgutreuter@gmail.com
@@ -38,7 +40,7 @@
 #' coef(uniobj1)
 #' @importFrom stats coef
 #' @export
-coef.lasso_screenr <- function(object, ..., intercept = TRUE, or = FALSE){
+coef.lasso_screenr <- function(object, ..., intercept = TRUE, or = FALSE) {
     if(!("lasso_screenr" %in% class(object)))
         stop("object not lasso_screenr class")
     coef_ <- data.frame(rbind(object$isResults$minAIC$Coefficients,
@@ -57,7 +59,7 @@ coef.lasso_screenr <- function(object, ..., intercept = TRUE, or = FALSE){
 #'
 #' @description
 #' \code{coef.logreg_screenr} returns the logistic model parameter estimates
-#' from \code{logreg_screenr}-class objects.
+#' from \code{logreg_screenr}-class and \code{gee_screenr}-class objects.
 #'
 #' @param object an object of class \code{logreg_screenr}.
 #'
@@ -77,6 +79,8 @@ coef.lasso_screenr <- function(object, ..., intercept = TRUE, or = FALSE){
 #' @return \code{coef.logreg_screenr} returns a dataframe containing the
 #' estimated coefficients (or odds ratios).
 #'
+#' @aliases coef.gee_screenr
+#'
 #' @examples
 #' attach(uniobj2)
 #' coef(uniobj2, or = TRUE)
@@ -84,7 +88,7 @@ coef.lasso_screenr <- function(object, ..., intercept = TRUE, or = FALSE){
 #' @importFrom stats coef
 #' @export
 coef.logreg_screenr <- function(object, ..., intercept =  TRUE, or = FALSE,
-                                digits = 4){
+                                digits = 4) {
     if(!("logreg_screenr" %in% class(object)))
         stop("object not lasso_screenr class")
     coef_ <- object[["ModelFit"]][["coefficients"]]

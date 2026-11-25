@@ -135,7 +135,7 @@ easy_tool <- function(object, max = 3, model = c("minAIC", "minBIC"),
         }
     } else {
         coef <- coef(object, intercept = FALSE, ...)
-        if(crossval == TRUE ){
+        if(crossval == TRUE ) {
             Nfolds <- object$Nfolds
             X_ho <- object$X_ho
             parms <- as.matrix(object$CVcoef[, -2])
@@ -154,7 +154,7 @@ easy_tool <- function(object, max = 3, model = c("minAIC", "minBIC"),
     QuestionWeights <- matrix(rescale_to_int(coef$estimate, max = max), ncol = 1,
                               dimnames = list(coef$covariate, "weight"))
     scframe <- data.frame(NULL)
-    if(crossval == TRUE){
+    if(crossval == TRUE) {
         for(i in 1:Nfolds) {
             pv <- parms[i, -1]
             pv[pv < 0] <- 0
@@ -181,8 +181,6 @@ easy_tool <- function(object, max = 3, model = c("minAIC", "minBIC"),
     }
     ROC <- pROC::roc(response ~ score, data = scframe)
     Type <- ifelse(crossval == TRUE, "cross-validated", "in-sample")
-    yvarname <- as.character(object$formula[2])
-    predictors <- as.character(object$formula[-c(1, 2)])
     result <- list(Call = call,
                    varnames = all.vars(object$formula),
                    QuestionWeights = QuestionWeights,

@@ -3,7 +3,10 @@
 ##
 ##      Package: screenr
 ##
-##  Description: S3 methods for prediction
+##  Description: S3 methods for prediction:
+##               predict.lasso_screenr
+##               predict.logreg_screenr
+##               predict.easy_tool
 ##
 ##       Author: Steve Gutreuter
 ##               sgutreuter@gmail.com
@@ -78,7 +81,7 @@ predict.lasso_screenr <- function(object =  NULL, ..., newdata = NULL){
 #' of positive test results from new data.
 #'
 #' @param object an object of class \code{logreg_screenr} produced by
-#' \code{`logreg_screenr`}.
+#' \code{`logreg_screenr`} or \code{`gee_screenr`}.
 #'
 #' @param newdata new dataframe from which predicted probabilities of positive
 #' test results are desired. The dataframe must contain values of the same
@@ -101,6 +104,9 @@ predict.lasso_screenr <- function(object =  NULL, ..., newdata = NULL){
 #'                         Q7 = c(0, 1))
 #' ## Predict the probabilities of testing positive for the new subjects
 #' print(predict(uniobj2, newdata = new_corns))
+#'
+#'@aliases predict.gee_screenr
+#'
 #' @importFrom stats predict
 #' @export
 predict.logreg_screenr <- function(object = NULL, ...,  newdata = NULL){

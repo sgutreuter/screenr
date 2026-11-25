@@ -587,12 +587,12 @@ code .in { color: #008080; }
 </style>
 <style>
 body {
-  box-sizing: border-box;
-  min-width: 200px;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 45px;
-  padding-top: 0px;
+box-sizing: border-box;
+min-width: 200px;
+max-width: 980px;
+margin: 0 auto;
+padding: 45px;
+padding-top: 0px;
 }
 </style>
 
@@ -605,27 +605,45 @@ body {
 
 <h1 id="screenr">screenr</h1>
 <h2 id="description">Description</h2>
-<p>An R package to enable screening in/out subjects who are likely to to test positive/negative, respectively.</p>
-<p>Consider the situation where a definitive test for some condition is expensive, and the condition is rare. In that case, universal testing would not be efficient in terms of the yield of postive results per test performed. Now suppose that responses to a set of simple diagnostic questions or observations may be predictive of the definitive test result. Package screenr enables the estimation of thresholds for making decisions about when to perform the definitive test on newly observed subjects based on Receiver Operating Characteristics (ROC) estimated from an initial sample. The choice of a particular screening threshold is left to the user, and should be based on careful consideration of application-specific tradeoffs between sensitivity (true positive fraction) and specificity (true negative fraction).</p>
+<p>An R package to enable screening in/out subjects who are likely to to
+test positive/negative, respectively.</p>
+<p>Consider the situation where a definitive test for some condition is
+expensive, and the condition is rare. In that case, universal testing
+would not be efficient in terms of the yield of postive results per test
+performed. Now suppose that responses to a set of simple diagnostic
+questions or observations may be predictive of the definitive test
+result. Package screenr enables the estimation of thresholds for making
+decisions about when to perform the definitive test on newly observed
+subjects based on Receiver Operating Characteristics (ROC) estimated
+from an initial sample. The choice of a particular screening threshold
+is left to the user, and should be based on careful consideration of
+application-specific tradeoffs between sensitivity (true positive
+fraction) and specificity (true negative fraction).</p>
 <h2 id="installation">Installation</h2>
-<h3 id="installing-from-github-in-an-r-session">Installing from GitHub in an R session</h3>
+<h3 id="installing-from-github-in-an-r-session">Installing from GitHub
+in an R session</h3>
 <p>Open an R session and do:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb1-1" title="1"><span class="co"># install.packages(&quot;devtools&quot;)</span></a>
-<a class="sourceLine" id="cb1-2" title="2">devtools<span class="op">::</span><span class="kw">install_github</span>(<span class="st">&quot;sgutreuter/screenr&quot;</span>, <span class="dt">build_vignettes =</span> <span class="ot">TRUE</span>,</a>
-<a class="sourceLine" id="cb1-3" title="3">                         <span class="dt">build_manual =</span> <span class="ot">TRUE</span>)</a></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># install.packages(&quot;devtools&quot;)</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;sgutreuter/screenr&quot;</span>, <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>                         <span class="at">build_manual =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <p><strong>or</strong></p>
-<h3 id="download-and-install-from-a-command-line">Download and install from a command line</h3>
-<ol>
+<h3 id="download-and-install-from-a-command-line">Download and install
+from a command line</h3>
+<ol style="list-style-type: decimal">
 <li><p>Browse to <a href="https://github.com/sgutreuter/screenr">https://github.com/sgutreuter/screenr</a>.</p></li>
-<li><p>Click on the <strong>Code</strong> pull-button near the upper-right corner, select <strong>Download ZIP</strong> and save the zip archive in a location of your choice.</p></li>
+<li><p>Click on the <strong>Code</strong> pull-button near the
+upper-right corner, select <strong>Download ZIP</strong> and save the
+zip archive in a location of your choice.</p></li>
 <li><p>Unzip the archive into a directory named screenr.</p></li>
-<li><p>Open a shell/terminal in the directory containing the unzipped screenr directory.</p></li>
+<li><p>Open a shell/terminal in the directory containing the unzipped
+screenr directory.</p></li>
 <li><p>Execute ‘R CMD INSTALL ./screenr’</p></li>
 </ol>
 <h2 id="getting-started">Getting started</h2>
 <p>The tutorial is recommended for first-time users:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb2-1" title="1">    <span class="kw">library</span>(screenr)</a>
-<a class="sourceLine" id="cb2-2" title="2">    <span class="kw">vignette</span>(<span class="st">&quot;screenr_Tutorial&quot;</span>, <span class="dt">package =</span> <span class="st">&quot;screenr&quot;</span>)</a></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>    <span class="fu">library</span>(screenr)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>    <span class="fu">vignette</span>(<span class="st">&quot;screenr_Tutorial&quot;</span>, <span class="at">package =</span> <span class="st">&quot;screenr&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; Warning: vignette &#39;screenr_Tutorial&#39; not found</span></span></code></pre></div>
 <h2 id="bug-reports">Bug reports</h2>
 <p><a href="https://github.com/sgutreuter/screenr/issues">https://github.com/sgutreuter/screenr/issues</a></p>
 

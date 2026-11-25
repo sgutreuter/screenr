@@ -11,7 +11,7 @@ gee_screenr(
   link = c("logit", "cloglog", "probit"),
   corstr = c("independence", "exchangeable", "unstructured"),
   Nfolds = 10,
-  partial_auc = c(0.8, 1),
+  partial_auc = c(0.9, 1),
   partial_auc_focus = "sensitivity",
   partial_auc_correct = TRUE,
   boot_n = 4000,
@@ -47,7 +47,7 @@ validation (minimum = 2, maximum = 100).  Default: 10.}
 form \code{c(left, right)} where left and right are numbers in the interval
 [0, 1] specifying the endpoints for computation of the partial area under the
 ROC curve (pAUC). The total AUC is computed if \code{partial_auc} = \verb{FALSE}.
-Default: \code{c(0.8, 1.0)}.}
+Default: \code{c(0.9, 1.0)}.}
 
 \item{partial_auc_focus}{one of \verb{"sensitivity"} or \verb{specificity},
 specifying for which the pAUC should be computed.  \code{partial_auc_focus} is
@@ -96,6 +96,7 @@ available in the \code{pROC} package.}
 \code{gee_screenr} is a convenience function which integrates GEE estimation
 of logsitic models, \emph{k}-fold  cross-validation and estimation of the
 receiver-operating characteristic. GEE estimation accommodates cluster sampling.
+In practice, it matters little.
 }
 \details{
 The results provide information from
@@ -122,12 +123,8 @@ see \url{https://machinelearningmastery.com/k-fold-cross-validation/}.
 \dontrun{
 library(dplyr)
 data(unicorns)
-## Add a contrived cluster identifier (25 clusters) for demonstration only:
-uniclus <- unicorns \%>\%
-   mutate(cluster = sample(1:25, size = dim(unicorns)[1], replace = TRUE))
-## Use gee_screenr:
-uniobj3 <- gee_screenr(testresult ~ Q1 + Q2 + Q3 + Q5 + Q6 + Q7, id = cluster,
-                       data = uniclus, link = "logit", Nfolds = 10)
+uniobj3 <- gee_screenr(testresult ~ Q1 + Q2 + Q3 + Q5 + Q6 + Q7, id = clinic,
+                       data = unicorns, link = "logit", Nfolds = 10)
 class(uniobj3)
 methods(class = class(uniobj3)[1])
 methods(class = class(uniobj3)[2])

@@ -10,7 +10,7 @@ logreg_screenr(
   data = NULL,
   link = c("logit", "cloglog", "probit"),
   Nfolds = 10,
-  partial_auc = c(0.8, 1),
+  partial_auc = c(0.9, 1),
   partial_auc_focus = "sensitivity",
   partial_auc_correct = TRUE,
   boot_n = 4000,
@@ -40,7 +40,7 @@ validation (minimum = 2, maximum = 100).  Default: 10.}
 form \code{c(left, right)} where left and right are numbers in the interval
 [0, 1] specifying the endpoints for computation of the partial area under the
 ROC curve (pAUC). The total AUC is computed if \code{partial_auc} = \verb{FALSE}.
-Default: \code{c(0.8, 1.0)}.}
+Default: \code{c(0.9, 1.0)}.}
 
 \item{partial_auc_focus}{one of \verb{"sensitivity"} or \verb{specificity},
 specifying for which the pAUC should be computed.  \code{partial_auc_focus} is

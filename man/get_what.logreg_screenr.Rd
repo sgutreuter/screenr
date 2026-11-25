@@ -10,7 +10,7 @@
   ...,
   conf_level = 0.95,
   bootreps = 4000,
-  se_min = 0.8
+  se_min = 0.9
 )
 }
 \arguments{
@@ -29,7 +29,7 @@ Default: 0.95.}
 confidence intervals for \code{what =} \verb{"ROCci"}. Default: 4000.}
 
 \item{se_min}{minimum value of sensitivity printed for
-\code{what =} \verb{ROCci}. Default: 0.8.}
+\code{what =} \verb{ROCci}. Default: 0.9.}
 }
 \value{
 \code{get_what.logreg_screenr} returns (invisibly) the object specified

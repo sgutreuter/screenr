@@ -2,6 +2,7 @@
 % Please edit documentation in R/print-methods.R
 \name{print.logreg_screenr}
 \alias{print.logreg_screenr}
+\alias{print.gee_screenr}
 \title{An S3 Print Method for \code{screenr} Objects}
 \usage{
 \method{print}{logreg_screenr}(x, ..., quote = FALSE)
@@ -18,8 +19,8 @@ Nothing. Thresholds, specificities and sensitivities are printed as a
 side effect.
 }
 \description{
-\code{print.logreg_screenr} is a print method for
-\code{logreg_screenr}-class objects.
+\code{print.logreg_screenr} is a print method for objects
+produced by \code{logreg_screenr} or \code{gee_screenr}.
 }
 \examples{
 attach(uniobj2)

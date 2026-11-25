@@ -2,12 +2,8 @@
 *.log
 *.Rout
 *.bak
-^.#*
-^#*
 tmp*
 obsolete
 .Rdata
-^auto
-/maintenance/
+.Rd*
 /doc/
-/Meta/

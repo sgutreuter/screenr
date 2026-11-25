@@ -2,6 +2,7 @@
 % Please edit documentation in R/coef-methods.R
 \name{coef.logreg_screenr}
 \alias{coef.logreg_screenr}
+\alias{coef.gee_screenr}
 \title{An S3 Method to Extract Coefficients from \code{logreg_screenr} Objects}
 \usage{
 \method{coef}{logreg_screenr}(object, ..., intercept = TRUE, or = FALSE, digits = 4)
@@ -25,7 +26,7 @@ estimated coefficients (or odds ratios).
 }
 \description{
 \code{coef.logreg_screenr} returns the logistic model parameter estimates
-from \code{logreg_screenr}-class objects.
+from \code{logreg_screenr}-class and \code{gee_screenr}-class objects.
 }
 \examples{
 attach(uniobj2)

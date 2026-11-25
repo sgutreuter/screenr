@@ -1,0 +1,20 @@
+-------------------------------------------
+NOTES on Maintenance of the screenr Package
+-------------------------------------------
+
+IMPORTANT: .Rbuildignore and .Rinstignore must contain
+           '^maintenance$'
+
+2022-04-12
+Installation under Windows throws "Rd warning: input string 1 is invalid UTF-8"
+for lasso_screenr.R, logreg_screenr.R and simple_screenr.R.  This seems to be
+caused by "Müller" in the References sections.  The documentation renders
+correctly under Linux, but the "ü" is replaced by a black diamond character
+containing a "?" under Windows.
+
+2022-04-26
+Make arguments consistent wrt snake-case, especially plot-methods.R and get_what_methods.R.  Get rid of "." in args.
+Re-think ntpp.data.frame---convert to take vector args instead.  Maybe this should be ntpp.default.
+
+2022-06-16
+Change cat("something") to message("something") throughout.

@@ -11,7 +11,7 @@
   conf_level = 0.95,
   bootreps = 4000,
   print_auc = TRUE,
-  partial_auc = c(0.8, 1),
+  partial_auc = c(0.9, 1),
   partial_auc_focus = c("sensitivity", "specificity"),
   partial_auc_correct = TRUE,
   type = c("l", "S")
@@ -40,7 +40,7 @@ under the ROC curve (AUC) on the plot.  Default: \verb{TRUE}.}
 \item{partial_auc}{One of \verb{FALSE} or a length two numeric vector
 of the form \verb{c(a, b)} where \verb{a} and \verb{b} are the endpoints
 of the interval over which to compute the out-of-sample partial AUC (pAUC).
-Ignored if \code{print_auc = FALSE}. Default: \code{c(0.8, 1)}.}
+Ignored if \code{print_auc = FALSE}. Default: \code{c(0.9, 1)}.}
 
 \item{partial_auc_focus}{one of \verb{"sensitivity"} or \verb{"specificity"},
 indicating the measure for which the out-of-sample partial AUC is to be

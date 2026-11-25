@@ -1,0 +1,29 @@
+citHeader("To cite screenr in publications use:")
+
+bibentry(
+  bibtype  = "Article",
+  title    = "My Package: Doing Useful Things in R",
+  author   = c(
+    person("Wondimu ", "Teferi"),
+    person("Steve", "Gutreuter"),
+    person("Alemayehu", "Bekele"),
+    person("Jelaludin", "Ahmed"),
+    person("Jemal", "Ayalew"),
+    person("Jessica", "Gross"),
+    person("Hanna", "Kumsa"),
+    person("Tenagnework", "Antefe"),
+    person("Semegnew", "Mengistu"),
+    person("Kelsey", "Mirkovic"),
+    person("Eric", "Dziuban"),
+    person("Christine", "Ross"),
+    person("Zena", "Belay"),
+    person("Tsegaye", "Tilahun"),
+    person("Desta", "Kassa"),
+    person("Susan", "Hrapcak")
+  ),
+  journal  = "BMC Infectious Diseases",
+  year     = "2022",
+  volume   = "22",
+  pages    = "480",
+  doi      = "10.1186/s12879-022-07460-w"
+)

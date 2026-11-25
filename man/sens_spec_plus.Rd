@@ -26,7 +26,7 @@ negative and 1 for positive.}
 Default: 0.95.}
 }
 \value{
-\code{sens_spec_plus} returns a list containing components
+\code{sens_spec_plus} returns a table containing components
 \code{table} and \code{ests}:
 \describe{
 \item{\code{table}}{a 2 x 2 table which is the anti-transpose of the

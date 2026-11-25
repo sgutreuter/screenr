@@ -40,7 +40,7 @@
 #' form \code{c(left, right)} where left and right are numbers in the interval
 #' [0, 1] specifying the endpoints for computation of the partial area under the
 #' ROC curve (pAUC). The total AUC is computed if \code{partial_auc} = \verb{FALSE}.
-#' Default: \code{c(0.8, 1.0)}
+#' Default: \code{c(0.9, 1.0)}
 #'
 #' @param partial_auc_focus one of \verb{"sensitivity"} or \verb{specificity},
 #' specifying for which the pAUC should be computed.  \code{partial_auc.focus} is
@@ -179,15 +179,15 @@
 #' @importFrom stringr str_split
 #' @export
 lasso_screenr <- function(formula, data = NULL, Nfolds = 10, L2 = TRUE,
-                          partial_auc = c(0.8, 1.0),
+                          partial_auc = c(0.9, 1.0),
                           partial_auc_focus = "sensitivity",
                           partial_auc_correct = TRUE,
                           boot_n = 4000, conf_level = 0.95,
                           standardize = FALSE,
-                          seed = Sys.time(), ... ){
+                          seed = Sys.time(), ... ) {
     if(!inherits(formula, "formula")) stop("Specify a model formula")
     if(!is.data.frame(data)) stop("Specify a dataframe")
-    if(!(Nfolds > 1 & Nfolds <= 100))
+    if(!(Nfolds > 1 && Nfolds <= 100))
         stop("Nfolds must be in the closed interval [2, 100]")
     if(Nfolds < 5)
         warning("Nfolds < 5 is not recommended; consider this testing mode.")
@@ -234,10 +234,9 @@ lasso_screenr <- function(formula, data = NULL, Nfolds = 10, L2 = TRUE,
     names(pROC) <- c("pAUC", "pAUClcl", "pAUCucl")
     sumry <- cbind(data.frame(Step = st), sumry, pROC )
     rownames(sumry) <-  NULL
-    pAUC <- data.frame(NULL )
     minAIC <- NULL
     minBIC <- NULL
-    for(i in c("AIC", "BIC")){
+    for(i in c("AIC", "BIC")) {
         minIC <- min(sumry[[i]])
         idx <- which(sumry[[i]] ==  minIC)
         step <- sumry[sumry[[i]] == minIC, ]$Step
@@ -265,8 +264,8 @@ lasso_screenr <- function(formula, data = NULL, Nfolds = 10, L2 = TRUE,
     minAICcvCoef <- data.frame(NULL)
     minBICcvCoef <- data.frame(NULL)
     X_ho <- data.frame(NULL)
-    message("\nPerforming ", Nfolds,"-fold cross-validation...")
-    for(j in 1:Nfolds){
+    message("\nPerforming ", Nfolds, "-fold cross-validation...")
+    for (j in 1:Nfolds) {
         yj <- y[-holdouts[[j]]]
         xhoj <- data.frame(fold = rep(j, length(holdouts[[j]])),
                            x[holdouts[[j]],])
@@ -275,7 +274,7 @@ lasso_screenr <- function(formula, data = NULL, Nfolds = 10, L2 = TRUE,
                                   family = "binomial",
                                   lambda2 = lam2, ...)
         sumryj <- summary(rescv)
-        for(i in c("AIC", "BIC")){
+        for (i in c("AIC", "BIC")) {
             minIC <- min(sumryj[[i]])
             rowj <- rownames(sumryj[sumryj[[i]] == minIC, ])
             stepj <- as.integer(unlist(stringr::str_split(rowj, " "))[2])

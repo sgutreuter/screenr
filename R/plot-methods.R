@@ -3,7 +3,11 @@
 ##
 ##      Package: screenr
 ##
-##  Description: S3 methods for plotting
+##  Description: S3 methods for plotting:
+##               plot.easy_tool
+##               plot.lasso_screenr
+##               plot.logreg_screenr
+##               plot.simple_screenr
 ##
 ##       Author: Steve Gutreuter
 ##               sgutreuter@gmail.com
@@ -71,15 +75,15 @@
 plot.easy_tool <- function(x, ..., plot_ci = TRUE,
                            conf_level = 0.95, bootreps = 4000,
                            print_auc = TRUE,
-                           partial_auc = c(0.8, 1),
+                           partial_auc = c(0.9, 1),
                            partial_auc_focus = c("sensitivity", "specificity"),
                            partial_auc_correct = TRUE,
-                           type = c("l", "S")){
+                           type = c("l", "S")) {
     stopifnot(conf_level > 0 & conf_level < 1)
     type = match.arg(type)
     partial_auc_focus = match.arg(partial_auc_focus)
     roc_  <- x$ROC
-    if(is.logical(partial_auc)){
+    if(is.logical(partial_auc)) {
         pROC::plot.roc(roc_, print.auc = print_auc, ci = plot_ci, type = type, ...)
         } else {
         pROC::plot.roc(roc_, print.auc = print_auc, reuse.auc = FALSE,
@@ -174,7 +178,7 @@ plot.lasso_screenr <- function(x, ...,  plot_ci = TRUE,
                                model = c("minAIC", "minBIC"),
                                conf_level = 0.95, bootreps = 4000,
                                print_auc = TRUE,
-                               partial_auc = c(0.8, 1),
+                               partial_auc = c(0.9, 1),
                                partial_auc_focus = c("sensitivity", "specificity"),
                                partial_auc_correct = TRUE,
                                type = c("l", "S")) {
@@ -267,6 +271,8 @@ plot.lasso_screenr <- function(x, ...,  plot_ci = TRUE,
 #' pROC: an open-source package for R and S+ to analyze and compare ROC curves.
 #' BMC Bioinformatics 2011; 12:77. \url{https://www.biomedcentral.com/1471-2105/12/77}
 #'
+#' @aliases plot.gee_screenr
+#'
 #' @examples
 #' \dontrun{
 #' attach(uniobj2)
@@ -277,7 +283,7 @@ plot.lasso_screenr <- function(x, ...,  plot_ci = TRUE,
 plot.logreg_screenr <- function(x, ..., plot_ci = TRUE, conf_level = 0.95,
                                 bootreps = 4000,
                                 print_auc = TRUE,
-                                partial_auc = c(0.8, 1),
+                                partial_auc = c(0.9, 1),
                                 partial_auc_focus = c("sensitivity", "specificity"),
                                 partial_auc_correct = TRUE,
                                 type =  c("l", "S")) {
@@ -345,7 +351,7 @@ plot.logreg_screenr <- function(x, ..., plot_ci = TRUE, conf_level = 0.95,
 #' @param partial_auc One of \verb{FALSE} or a length two numeric vector
 #' of the form \verb{c(a, b)} where \verb{a} and \verb{b} are the endpoints
 #' of the interval over which to compute the out-of-sample partial AUC (pAUC).
-#' Ignored if \code{print_auc = FALSE}. Default: \code{c(0.8, 1)}.
+#' Ignored if \code{print_auc = FALSE}. Default: \code{c(0.9, 1)}.
 #'
 #' @param partial_auc_focus one of \verb{"sensitivity"} or \verb{"specificity"},
 #' indicating the measure for which the out-of-sample partial AUC is to be
@@ -389,7 +395,7 @@ plot.logreg_screenr <- function(x, ..., plot_ci = TRUE, conf_level = 0.95,
 plot.simple_screenr <- function(x, ..., plot_ci = TRUE, conf_level = 0.95,
                                 bootreps = 4000,
                                 print_auc = TRUE,
-                                partial_auc = c(0.8, 1),
+                                partial_auc = c(0.9, 1),
                                 partial_auc_focus = c("sensitivity", "specificity"),
                                 partial_auc_correct = TRUE,
                                 type = c("l", "S")) {
@@ -412,7 +418,7 @@ plot.simple_screenr <- function(x, ..., plot_ci = TRUE, conf_level = 0.95,
             abline(h = partial_auc[2], lty = 2)
         }
         }
-    if(plot_ci){
+    if(plot_ci) {
         ciplt <- pROC::ci.thresholds(x$ISroc, boot.n = bootreps,
                                      progress = "none",
                                      conf.level = conf_level)

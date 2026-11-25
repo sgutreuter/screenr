@@ -3,7 +3,15 @@
 ##
 ##      Package: screenr
 ##
-##  Description: S3 methods for number of tests per positive result
+##  Description: S3 methods for number of tests per positive result:
+##               ntpp
+##               ntpp.easy_tool
+##               ntpp.lasso_screenr
+##               ntpp.logreg_screenr
+##               ntpp.data.frame
+##               ntpp.default
+##               ntpp.simple_screenr
+##
 ################################################################################
 
 
@@ -175,7 +183,8 @@ ntpp.lasso_screenr <- function(object, ..., model = c("minAIC", "minBIC"),
 #' tests performed per positive test result and the anticipated proportion of the
 #' untested (those screened out of testing) who would actually test positive.
 #'
-#' @param object a \code{logreg_screenr}-class object produced by \code{logreg_screenr}.
+#' @param object a \code{logreg_screenr}-class object produced by
+#' \code{logreg_screenr} or \code{gee_screenr}.
 #'
 #' @param type (character) one of \verb{"cvResults"} (the default) or
 #' \verb{"isResults"} to specify \emph{k}-fold cross-validated or in-sample
@@ -204,6 +213,8 @@ ntpp.lasso_screenr <- function(object, ..., model = c("minAIC", "minBIC"),
 #' where \emph{Se} is sensitivity, \emph{P} is prevalence and \emph{Sp} is
 #' specificity. The anticipated positivity among those screened out is given by
 #' \deqn{Puntested = ((1 - Se)P) / ((1 - Se)P + Sp (1 - P))}
+#'
+#' @aliases ntpp.gee_screenr
 #'
 #' @examples
 #' attach(uniobj2)
