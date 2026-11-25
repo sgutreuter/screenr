@@ -83,9 +83,12 @@ render(file.path(workpath,  "README.Rmd"),
 ## Execute the following command from a terminal and then look inside the
 ## ~/.Rd2pdfnnnn that it creates:
 ## 'R CMD Rd2pdf --no-clean ~/Documents/Computing/Devel/screenr'
-## The log may show some errors, but the pdf should be there.
+## The log may show some errors, but the pdf should be there.  Building using
+## system2(), as below, also seems to work.
 #################################################################################
-## build_manual(pkg = pkgpath, path = pkgpath)          ### FAILS: See above  ###
+man_result <- system2("R", args = c("CMD", "Rd2pdf", "--no-clean",
+                                        "~/Documents/Computing/Devel/screenr"),
+                      stdout = TRUE, stderr = TRUE)
 
 
 #################################################################################
