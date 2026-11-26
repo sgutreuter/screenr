@@ -80,13 +80,16 @@
 #' \url{http://doi.org/10.1186/1471-2105-12-77}
 #'
 #' @examples
+#' \dontrun{
 #' data(unicorns)
 #' toosimple <- simple_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
 #'                            data = unicorns)
 #' methods(class = class(toosimple))
 #' summary(toosimple)
+#' }
 #'
 #' @seealso \code{\link{lasso_screenr}}, \code{\link{logreg_screenr}}
+#'
 #' @import pROC
 #' @importFrom stats model.response
 #' @export

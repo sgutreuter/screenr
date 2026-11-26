@@ -129,7 +129,9 @@
 #' methods(class = class(uniobj2))
 #' summary(uniobj2)
 #'}
+#'
 #' @aliases{binomialScreenr}
+#'
 #' @import pROC
 #' @importFrom stats model.frame complete.cases model.response glm binomial
 #' @export

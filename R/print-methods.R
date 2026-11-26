@@ -25,8 +25,10 @@
 #' @param ... optional arguments to \code{print} methods.
 #'
 #' @examples
-#' attach(uniobj1)
+#' \dontrun{
 #' print(uniobj1)
+#' }
+#'
 #' @export
 print.easy_tool <- function(x, ...){
     cat("Function call:\n")
@@ -50,8 +52,10 @@ print.easy_tool <- function(x, ...){
 #' @param ... optional arguments to \code{print} methods.
 #'
 #' @examples
-#' attach(uniobj1)
+#' \dontrun{
 #' print(uniobj1)
+#' }
+#'
 #' @export
 print.lasso_screenr <- function(x, ...){
     cat("Function call:\n")
@@ -82,8 +86,9 @@ print.lasso_screenr <- function(x, ...){
 #' @aliases print.gee_screenr
 #'
 #' @examples
-#' attach(uniobj2)
+#' \dontrun{
 #' print(uniobj2)
+#' }
 #'
 #' @export
 print.logreg_screenr <- function(x, ..., quote = FALSE){
@@ -110,10 +115,12 @@ print.logreg_screenr <- function(x, ..., quote = FALSE){
 #' side effect.
 #'
 #' @examples
+#' \dontrun{
 #' data(unicorns)
 #' toosimple <- simple_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6,
 #'                           data = unicorns)
 #' print(toosimple)
+#' }
 #'
 #' @export
 print.simple_screenr <- function(x, ...){

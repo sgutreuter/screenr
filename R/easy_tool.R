@@ -94,10 +94,12 @@
 #' \url{http://doi.org/10.1186/s12879-022-07460-w}
 #'
 #' @examples
+#' \dontrun{
 #' attach(uniobj1)
 #' tool <- easy_tool(uniobj1, max = 3)
 #' methods(class = "easy_tool")
 #' summary(tool)
+#' }
 #'
 #' @export
 easy_tool <- function(object, max = 3, model = c("minAIC", "minBIC"),

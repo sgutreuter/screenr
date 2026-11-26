@@ -143,6 +143,7 @@
 #' methods(class = class(uniobj3)[2])
 #' summary(uniobj3)
 #' }
+#'
 #' @import pROC
 #' @import geepack
 #' @importFrom stats model.frame complete.cases model.response binomial

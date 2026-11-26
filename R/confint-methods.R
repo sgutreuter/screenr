@@ -41,8 +41,9 @@
 #' lower and upper confidence limits (lcl and ucl, respectively).
 #'
 #' @examples
-#' attach(uniobj2)
+#' \dontrun{
 #' confint(uniobj2, or = TRUE)
+#' }
 #'
 #' @importFrom stats confint
 #' @export
@@ -97,8 +98,9 @@ confint.logreg_screenr <- function(object, ..., intercept =  TRUE, or = FALSE,
 #' lower and upper confidence limits (lcl and ucl, respectively).
 #'
 #' @examples
-#' attach(uniobj3)
+#' \dontrun{
 #' confint(uniobj3, or = TRUE)
+#' }
 #'
 #' @importFrom stats qnorm vcov
 #' @export

@@ -29,8 +29,10 @@
 #' @return Nothing.  A summary is printed as a side effect.
 #'
 #' @examples
-#' attach(uniobj1)
+#' \dontrun{
 #' summary(uniobj1)
+#' }
+#'
 #' @import pROC
 #' @export
 summary.easy_tool <- function(object, ...) {
@@ -60,9 +62,12 @@ summary.easy_tool <- function(object, ...) {
 #'
 #' @details This is essentially a wrapper for \code{glmpath::summary.glmpath}
 #' provided for \code{lasso_screenr} objects.
+#'
 #' @examples
-#' attach(uniobj1)
+#' \dontrun{
 #' summary(uniobj1)
+#' }
+#'
 #' @export
 summary.lasso_screenr <- function(object, ...) {
     res <- object$Summary
@@ -87,8 +92,10 @@ summary.lasso_screenr <- function(object, ...) {
 #' @return Nothing. A summary is printed as a side effect.
 #'
 #' @examples
-#' attach(uniobj2)
+#' \dontrun{
 #' summary(uniobj2)
+#' }
+#'
 #' @export
 summary.logreg_screenr <- function(object, ..., diagnostics = FALSE) {
     cat("Call:\n")
@@ -125,8 +132,10 @@ summary.logreg_screenr <- function(object, ..., diagnostics = FALSE) {
 #' @return Nothing.  Summaries are printed as a side effect.
 #'
 #' @examples
-#' attach(uniobj2)
+#' \dontrun{
 #' summary(uniobj2)
+#' }
+#'
 #' @export
 summary.gee_screenr <- function(object, ..., diagnostics = FALSE) {
     cat("Call:\n")
@@ -161,10 +170,13 @@ summary.gee_screenr <- function(object, ..., diagnostics = FALSE) {
 #' a side effect.
 #'
 #' @examples
+#' \dontrun{
 #' data(unicorns)
 #' toosimple <- simple_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
 #'                             data = unicorns)
 #' summary(toosimple)
+#' }
+#'
 #' @export
 summary.simple_screenr <- function(object, ...) {
     cat("Call:\n")

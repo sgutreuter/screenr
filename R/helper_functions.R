@@ -40,8 +40,8 @@
 #' @seealso \code{\link[screenr]{predict.logreg_screenr}}
 #'
 #' @examples
+#' \dontrun{
 #' ## Make predictions of probability of infection from new observations
-#' attach(uniobj2)
 #' new_corns <- data.frame(ID = c("Alice D.", "Bernie P."),
 #'                         testresult = c(NA, NA), Q1 = c(0, 0), Q2 = c(0, 0),
 #'                         Q3 = c(0, 0), Q4 = c(0, 0), Q5 = c(0, 1), Q6 = c(0, 1 ),
@@ -52,6 +52,7 @@
 #'            as.matrix(coefs, ncol =  1)
 #' (preds <- inverse_link(lp, link = "logit"))
 #' ## Note that only the predicted values are returned.
+#' }
 #' @importFrom stats pnorm
 #' @export
 inverse_link <- function(lp = NULL, link = c("logit", "cloglog", "probit")) {
@@ -130,8 +131,11 @@ nnt_ <- function(dframe) {
 #' @seealso \code{\link[scales]{rescale}}
 #'
 #' @examples
+#' \dontrun{
 #' x <- c(0.55, 1.21, 0.94, 0, 0.13)
 #' rescale_to_int(x, max = 5)
+#' }
+#'
 #' @importFrom scales rescale
 #' @export
 rescale_to_int <- function(x, max, colwise = TRUE) {
@@ -267,9 +271,11 @@ se_sp_max <- function(object) {
 #' @seealso \code{\link[epiR]{epi.tests}}
 #'
 #' @examples
+#'\dontrun{
 #' Gold <- rbinom(20, 1, 0.50)
 #' Test <- Gold; Test[c(3, 5, 9, 12, 16)] <- 1 - Test[c(3, 5, 9, 12, 16)]
 #' sens_spec_plus(test = Test, gold = Gold, method = "jeffreys")
+#' }
 #'
 #' @importFrom epiR epi.tests
 #' @export

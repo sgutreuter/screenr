@@ -33,6 +33,7 @@
 #' \code{\link[screenr]{get_what.lasso_screenr}},
 #' \code{\link[screenr]{get_what.logreg_screenr}} and
 #' \code{\link[screenr]{get_what.simple_screenr}}.
+#'
 #' @export
 get_what <- function(from, what, ...) {
     UseMethod("get_what")
@@ -88,7 +89,6 @@ get_what <- function(from, what, ...) {
 #'
 #' @examples
 #' \dontrun{
-#' attach(uniobj1)
 #' tool <- easy_tool(uniobj1, max = 3, crossval = TRUE)
 #' ## Get and print sensitivities and specificities at thresholds for the
 #' ##   local maxima of the ROC curve
@@ -161,7 +161,6 @@ get_what.easy_tool <- function(from = NULL, what = NULL, ..., bootreps = 4000,
 #'
 #' @examples
 #' \dontrun{
-#' attach(uniobj1)
 #' ## Plot the coefficient paths
 #' pathobj <- get_what(from = uniobj1, what = "glmpathObj", model = "minAIC")
 #' plot(pathobj)
@@ -247,7 +246,6 @@ get_what.lasso_screenr <- function(from = NULL,
 #'
 #' @examples
 #' \dontrun{
-#' attach(uniobj2)
 #' ## Get and print cross-validated sensitivities and specificities at
 #' ##   thresholds for the local maxima of the ROC curve
 #' myROCci <- get_what(from = uniobj2, what = "ROCci")

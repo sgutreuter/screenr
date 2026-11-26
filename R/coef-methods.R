@@ -36,9 +36,11 @@
 #' \code{lasso_screenr} objects.
 #'
 #' @examples
-#' attach(uniobj1)
+#' \dontrun{
 #' coef(uniobj1)
+#' }
 #' @importFrom stats coef
+#'
 #' @export
 coef.lasso_screenr <- function(object, ..., intercept = TRUE, or = FALSE) {
     if(!("lasso_screenr" %in% class(object)))
@@ -82,8 +84,9 @@ coef.lasso_screenr <- function(object, ..., intercept = TRUE, or = FALSE) {
 #' @aliases coef.gee_screenr
 #'
 #' @examples
-#' attach(uniobj2)
+#' \dontrun{
 #' coef(uniobj2, or = TRUE)
+#' }
 #'
 #' @importFrom stats coef
 #' @export

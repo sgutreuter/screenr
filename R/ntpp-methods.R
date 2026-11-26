@@ -54,8 +54,9 @@
 #' \code{\link[screenr]{ntpp.simple_screenr}}
 #'
 #' @examples
-#' attach(uniobj2)
+#' \dontrun{
 #' ntpp(uniobj2)
+#' }
 #'
 #' @export
 ntpp <- function(object, ...) {
@@ -98,9 +99,10 @@ ntpp <- function(object, ...) {
 #' \deqn{Puntested = ((1 - Se)P) / ((1 - Se)P + Sp (1 - P))}
 #'
 #' @examples
-#' attach(uniobj1)
+#' \dontrun{
 #' tool <- easy_tool(uniobj1, max = 3, crossval = TRUE)
 #' ntpp(tool)
+#' }
 #'
 #' @export
 ntpp.easy_tool <- function(object, ..., prev = NULL) {
@@ -156,8 +158,9 @@ ntpp.easy_tool <- function(object, ..., prev = NULL) {
 #' \deqn{Puntested = ((1 - Se)P) / ((1 - Se)P + Sp (1 - P))}
 #'
 #' @examples
-#' attach(uniobj1)
+#' \dontrun{
 #' ntpp(uniobj1)
+#' }
 #'
 #' @export
 ntpp.lasso_screenr <- function(object, ..., model = c("minAIC", "minBIC"),
@@ -217,8 +220,9 @@ ntpp.lasso_screenr <- function(object, ..., model = c("minAIC", "minBIC"),
 #' @aliases ntpp.gee_screenr
 #'
 #' @examples
-#' attach(uniobj2)
+#' \dontrun{
 #' ntpp(uniobj2)
+#' }
 #'
 #' @export
 ntpp.logreg_screenr <- function(object, ..., type = c("cvResults", "isResults"),

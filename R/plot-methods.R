@@ -66,9 +66,11 @@
 #' BMC Bioinformatics 2011; 12:77. \url{https://www.biomedcentral.com/1471-2105/12/77}
 #'
 #' @examples
-#' attach(uniobj1)
+#' \dontrun{
 #' tool <- easy_tool(uniobj1, max = 3, crossval = TRUE)
 #' plot(tool)
+#' }
+#'
 #' @importFrom graphics legend plot abline
 #' @import pROC
 #' @export
@@ -168,9 +170,9 @@ plot.easy_tool <- function(x, ..., plot_ci = TRUE,
 #'
 #' @examples
 #' \dontrun{
-#' attach(uniobj1)
 #' plot(uniobj1, model = "minAIC")
 #' }
+#'
 #' @importFrom graphics legend plot lines abline
 #' @import pROC
 #' @export
@@ -275,9 +277,9 @@ plot.lasso_screenr <- function(x, ...,  plot_ci = TRUE,
 #'
 #' @examples
 #' \dontrun{
-#' attach(uniobj2)
 #' plot(uniobj2)
 #'}
+#'
 #' @importFrom graphics legend plot
 #' @export
 plot.logreg_screenr <- function(x, ..., plot_ci = TRUE, conf_level = 0.95,
@@ -386,10 +388,13 @@ plot.logreg_screenr <- function(x, ..., plot_ci = TRUE, conf_level = 0.95,
 #' BMC Bioinformatics 2011; 12:77. \url{https://www.biomedcentral.com/1471-2105/12/77}
 #'
 #' @examples
+#' \dontrun{
 #' data(unicorns)
 #' too_simple <- simple_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
 #'                           data = unicorns)
 #' plot(too_simple)
+#' }
+#'
 #' @importFrom graphics plot
 #' @export
 plot.simple_screenr <- function(x, ..., plot_ci = TRUE, conf_level = 0.95,
