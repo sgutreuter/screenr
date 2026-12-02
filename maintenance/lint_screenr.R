@@ -12,7 +12,11 @@
 #################################################################################
 ## Set paths and working directory
 codepath <- file.path(Sys.getenv("DEVEL"), "screenr/R")
+<<<<<<< HEAD
 workpath <- file.path(Sys.getenv("DEVEL"), "screenr_maintenance")
+=======
+workpath <- file.path(Sys.getenv("DEVEL"), "screenr/maintenance")
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 setwd(workpath)
 
 #################################################################################

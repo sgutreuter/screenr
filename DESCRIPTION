@@ -1,16 +1,26 @@
 Package: screenr
 Type: Package
 Title: Construction of Binary Test-Screening Rules
+<<<<<<< HEAD
 Version: 0.6.1
 Date: 2026-12-02
+=======
+Version: 0.6
+Date: 2024-10-18
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 Authors@R:
 	person(given = "Steve",
 		family ="Gutreuter",
 		email = "sgutreuter@gmail.com",
 		role = c("aut", "cre"),
 		comment = c(ORCID = "0000-0002-0733-2900"))
+<<<<<<< HEAD
 Depends: R(>= 4.1.0)
 Imports: glmpath, geepack, pROC, dplyr, scales, stringr, epiR
+=======
+Depends: R(>= 3.5.0)
+Imports: glmpath, pROC, dplyr, scales, stringr, epiR, magrittr
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 Description: Package screenr enables easy development and validation
     of diagnostic test screening tools. It is designed to enable those
     with only a basic familiarity with R to develop, validate and
@@ -31,6 +41,10 @@ Description: Package screenr enables easy development and validation
 License: MIT + file LICENSE
 URL: https://github.com/sgutreuter/screenr/
 Encoding: UTF-8
+<<<<<<< HEAD
+=======
+RoxygenNote: 7.3.2
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 BugReports: https://github.com/sgutreuter/screenr/issues
 LazyData: true
 Suggests:

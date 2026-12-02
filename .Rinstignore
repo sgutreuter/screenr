@@ -1,5 +1,6 @@
 ^TODO*$
 ^issues$
+<<<<<<< HEAD
 ^\.git$
 ^\.github$
 ^\.gitignore$
@@ -14,3 +15,20 @@
 
 #^screenr_0.6.1.pdf$
 #^screenr_Tutorial.pdf$
+=======
+^\\.git$
+^\\.gitignore$
+^HOWTO_install_screenr$
+^README\\.md$
+^README\\.Rmd$
+/maintenance/
+^auto
+^Tutorial_Example.html
+^.github
+^screenr_0.5.0.pdf
+^screenr_0.5.1.pdf
+^screenr_0.5.2.pdf
+^screenr_0.5.3.pdf
+^screenr_0.5.4.pdf
+^screenr_Tutorial.pdf
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
