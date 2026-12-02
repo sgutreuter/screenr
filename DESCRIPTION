@@ -4,10 +4,6 @@ Title: Construction of Binary Test-Screening Rules
 <<<<<<< HEAD
 Version: 0.6.1
 Date: 2026-12-02
-=======
-Version: 0.6
-Date: 2024-10-18
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 Authors@R:
 	person(given = "Steve",
 		family ="Gutreuter",
