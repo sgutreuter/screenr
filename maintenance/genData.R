@@ -6,7 +6,11 @@
 ##    DESCRIPTION: Generate the unicorn data
 ##
 ##     WRITTEN BY: Steve Gutreuter
+<<<<<<< HEAD
 ##                 E-mail:  sgutreuter@gmail.com
+=======
+##                 E-mail:  sgutreuter@gmail.gov
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 library(tidyverse)
 ## Set paths and working directory
@@ -39,6 +43,7 @@ unimaker <- function(N, parms = parms, seed = Sys.time( )){
 }
 #################################################################################
 ## Generate and insert the training data
+<<<<<<< HEAD
 ##
 ## NOTE: Never change the seed argument!
 #################################################################################
@@ -48,12 +53,20 @@ unicorns <- unicorns %>%
     mutate(clinic = sample(1:20, size = dim(unicorns)[1], replace = TRUE)) %>%
     select(clinic, ID, Q1, Q2, Q3, Q4, Q5, Q6, Q7, testresult) %>%
     arrange(clinic, ID)
+=======
+#################################################################################
+parms1 <- c(-7.5, 2.5, 1.5, 2.75, 0.01, 1.5, 0.75, 1.2)
+unicorns <- unimaker(N = 6000, parms =  parms1, seed = 999)
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 mean(unicorns$testresult)
 save(unicorns, file = file.path(datapath, "unicorns.rda"))
 #################################################################################
 ## Generate and insert validation data
+<<<<<<< HEAD
 ##
 ## NOTE: Never change the seed argument!
+=======
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 parms2 <- c(-7.3, 2.6, 1.4, 2.7, 0.01, 1.4, 0.85, 1.2 )
 val_data <- unimaker(N = 3000, parms = parms2, seed = 333)

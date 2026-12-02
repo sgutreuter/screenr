@@ -16,7 +16,11 @@ uniobj1 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
                          data = unicorns, Nfolds = 10, seed = 123)
 
 ## ----save-rds, eval = FALSE---------------------------------------------------
+<<<<<<< HEAD:maintenance/documentation/screenr_Tutorial.R
 # saveRDS(uniobj1, file = "uniobj1.rds")
+=======
+#  saveRDS(uniobj1, file = "uniobj1.rds")
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4:doc/screenr_Tutorial.R
 
 ## ----class-lasso--------------------------------------------------------------
 methods(class = "lasso_screenr")
@@ -32,7 +36,7 @@ coef(uniobj1, or = TRUE, intercept = FALSE)
 
 ## ----pathplot, fig.width = 4, fig.height = 4, fig.fullwidth = TRUE------------
 pathobj <- get_what(from = uniobj1, what = "glmpathObj", model = "minAIC")
-plot(pathobj)
+plot(pathobj, xvar = "lambda", main = "")
 
 ## ----logreg-fit, results = "hide"---------------------------------------------
 uniobj2 <- logreg_screenr(testresult ~ Q1 + Q2 + Q3 + Q5 + Q6 + Q7,

@@ -2,9 +2,25 @@
 *.log
 *.Rout
 *.bak
+<<<<<<< HEAD
 tmp*
 obsolete
 .Rdata
 .Rd*
+=======
+^.#*
+^#*
+*.png
+*.pdf
+*.aux
+*.out
+*.log
+*.pptx
+tmp*
+obsolete
+.Rdata
+/auto/
+/maintenance/vignettes/auto/
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 /doc/
 /Meta/

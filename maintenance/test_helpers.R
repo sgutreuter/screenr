@@ -9,6 +9,7 @@
 ##                 E-mail:  sgutreuter@gmail.gov
 #################################################################################
 library(stringr)
+<<<<<<< HEAD
 ##library(glmpath)
 library(screenr)
 library(dplyr)
@@ -26,6 +27,24 @@ source(file.path(codepath, "get_what-methods.R") )
 load(file.path(datapath, "unicorns.rda"))
 load(file.path(datapath, "uniobj1.rda"))
 load(file.path(datapath, "uniobj2.rda"))
+=======
+library(devtools)
+library(dplyr)
+#################################################################################
+## Set paths and working directory
+basepath <- file.path(Sys.getenv("DEVEL"), "screenr")
+codepath <- file.path(basepath, "R")
+workpath <- file.path(basepath, "maintenance")
+datapath <- file.path(basepath, "data")
+setwd(workpath)
+
+#################################################################################
+## Simulate loading the screenr package
+#################################################################################
+devtools::load_all()
+attach(unicorns)
+
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 ## inverse_link
 #################################################################################
@@ -46,11 +65,19 @@ rescale_to_int(x, max = 5)
 #################################################################################
 ## roc_ci     NOTE: roc_ci is called from get_what( , what = "ROCci")
 #################################################################################
+<<<<<<< HEAD
 get_what(from = uniobj2, what = "ROCci",  model = "minAIC" )
 
 debugonce(get_what.lasso_screenr)
 debugonce(roc_ci )
 (aroc <- get_what(from = uniobj1, what = "ROCci",  model = "minAIC" ))
+=======
+(rocci <- get_what(from = uniobj2, what = "ROCci",  model = "minAIC" ))
+debugonce(get_what.lasso_screenr)
+debugonce(roc_ci )
+aroc <- get_what(from = uniobj2, what = "cvROC",  model = "minAIC" )
+(rocci <- roc_ci(aroc))
+>>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 ## se_sp_max
 #################################################################################

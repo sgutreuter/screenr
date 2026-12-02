@@ -193,7 +193,9 @@ lasso_screenr <- function(formula, data = NULL, Nfolds = 10, L2 = TRUE,
         warning("Nfolds < 5 is not recommended; consider this testing mode.")
     call <- match.call()
     mf <- stats::model.frame(formula, data)
-    y <- as.numeric(mf[, 1])
+    y <- as.integer(mf[, 1])
+    if(!all(y %in%  c(0, 1)))
+        stop("Testing outcome must be binary (0,1). Perhaps it is a factor instead?")
     xclass <- lapply(mf[, -1], class)
     if(any(!(xclass %in% c("numeric", "logical", "integer"))))
         stop("The predictor variables must be numeric or logical")
@@ -214,11 +216,12 @@ lasso_screenr <- function(formula, data = NULL, Nfolds = 10, L2 = TRUE,
     for(i in st) {
         phat <- as.vector(predict(res, newx = x, newy = y, s = i, type = "response"))
         rocx <- pROC::roc(y, phat,
-                   ci = TRUE, of = "auc", conf.level = conf_level,
-                   boot.n = boot_n,
-                   partial.auc = partial_auc,
-                   partial.auc.focus = partial_auc_focus,
-                   partial.auc.correct = partial_auc_correct)
+                          auc = TRUE, ci = TRUE, of = "auc",
+                          conf.level = conf_level,
+                          boot.n = boot_n,
+                          partial.auc = partial_auc,
+                          partial.auc.focus = partial_auc_focus,
+                          partial.auc.correct = partial_auc_correct)
         if(i == min(st)) {
             j <- 1
             allROCs <- list(list(element = j, step =  i, ROC = rocx))
