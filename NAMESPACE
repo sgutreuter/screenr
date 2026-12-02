@@ -43,7 +43,6 @@ export(sens_spec_plus)
 export(simple_screenr)
 import(geepack)
 import(glmpath)
-import(magrittr)
 import(pROC)
 importFrom(dplyr,
   arrange,

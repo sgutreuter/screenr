@@ -9,6 +9,7 @@
 ##               E-mail:  sgutreuter@gmail.gov
 #################################################################################
 library(devtools)
+library(pak)
 library(roxygen2)
 library(rmarkdown)
 library(knitr)
@@ -35,24 +36,17 @@ if("package:screenr" %in% search( )) detach("package:screenr")
 ##load_all(pkgpath)
 ##load(file.path(pkgpath, "data/unicorns.rda"))  ####  Load data
 
+
 #################################################################################
-## Compile the vignette (when needed)
+## Generate License (when needed)
 #################################################################################
-demo_ <- file.path(pkgpath, "vignettes/screenr_Tutorial.Rmd")
-## refs <- read.bib(file.path(pkgpath, "vignettes/screenr_refs.bib")
-## keys <- names(refs)
-rmarkdown::render(input = demo_)
+use_mit_license()
 
 #################################################################################
 ## Generate NAMESPACE and documentation (always)
 #################################################################################
 if(file.exists(file.path(pkgpath, "NAMESPACE"))) {
     file.remove(file.path(pkgpath, "NAMESPACE"))}
-
-#################################################################################
-## Generate License (when needed)
-#################################################################################
-use_mit_license()
 
 #################################################################################
 ## Generate Documentation (always)
@@ -65,6 +59,19 @@ devtools::document()
 #################################################################################
 ## devtools::check()
 devtools::check(vignettes = FALSE, manual = FALSE)
+
+#################################################################################
+## Compile the vignette (when needed)
+#################################################################################
+demo_ <- file.path(pkgpath, "vignettes/screenr_Tutorial.Rmd")
+## refs <- read.bib(file.path(pkgpath, "vignettes/screenr_refs.bib")
+## keys <- names(refs)
+rmarkdown::render(input = demo_)
+
+#################################################################################
+## Build vignettes (when needed)
+#################################################################################
+pak::local_install_dev_deps()
 devtools::build_vignettes( )
 
 #################################################################################
@@ -94,7 +101,7 @@ render(file.path(workpath,  "README.Rmd"),
 ## NOTE: Remove ./.Rd2pdfnnnn after moving ./.Rd2.pdf to ./inst/screenr.pdf
 ##
 #################################################################################
-man_result <- system2("R", args = c("CMD", "Rd2pdf", "--no-clean",
+pdf_man_result <- system2("R", args = c("CMD", "Rd2pdf", "--no-clean",
                                         "~/Documents/Computing/Devel/screenr"),
                       stdout = TRUE, stderr = TRUE)
 
@@ -102,18 +109,12 @@ man_result <- system2("R", args = c("CMD", "Rd2pdf", "--no-clean",
 ## Install screenr from the source tree (when needed)
 #################################################################################
 if("package:screenr" %in% search( )) detach("package:screenr")
-##install.packages(pkgpath, repos = NULL, type = "source")
-install_local(pkgpath, repos =  NULL, build_vignettes =  TRUE,
-              build_manual =  TRUE, force = TRUE)
+pak::pak(pkgpath)
 
 #################################################################################
 ## Install screenr from GitHub (when needed)
 #################################################################################
 if("package:screenr" %in% search( )) detach("package:screenr")
-## devtools::install_github("sgutreuter/screenr", ref = "master", force = TRUE,
-##                          build_vignettes = TRUE, build_manual = TRUE)
-## devtools::install_github("sgutreuter/screenr", ref = "master", force = TRUE,
-##                          build_vignettes = FALSE, build_manual = FALSE)
 pak::pkg_install("sgutreuter/screenr")
 
 #################################################################################

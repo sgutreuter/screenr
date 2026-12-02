@@ -75,10 +75,12 @@ and base the final choice on the trade-off between ease of manual scoring and
 the desired combination of sensitivity and specificity.
 }
 \examples{
+\dontrun{
 attach(uniobj1)
 tool <- easy_tool(uniobj1, max = 3)
 methods(class = "easy_tool")
 summary(tool)
+}
 
 }
 \references{

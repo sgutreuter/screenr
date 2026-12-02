@@ -28,9 +28,8 @@ fraction) and specificity (true negative fraction).
 Open an R session and do:
 
 ``` r
-# install.packages("devtools")
-devtools::install_github("sgutreuter/screenr", build_vignettes = TRUE,
-                         build_manual = TRUE)
+# install.packages("pak")
+pak::pkg_install("sgutreuter/screenr")
 ```
 
 **or**
@@ -57,7 +56,6 @@ The tutorial is recommended for first-time users:
 ``` r
     library(screenr)
     vignette("screenr_Tutorial", package = "screenr")
-#> Warning: vignette 'screenr_Tutorial' not found
 ```
 
 ## Bug reports

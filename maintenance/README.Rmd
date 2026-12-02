@@ -33,14 +33,13 @@ fraction).
 
 ## Installation
 
-### Installing from GitHub in an  R session
+### Installing from GitHub in an R session
 
 Open an R session and do:
 
 ```r
-# install.packages("devtools")
-devtools::install_github("sgutreuter/screenr", build_vignettes = TRUE,
-                         build_manual = TRUE)
+# install.packages("pak")
+pak::pkg_install("sgutreuter/screenr")
 ```
 **or**
 

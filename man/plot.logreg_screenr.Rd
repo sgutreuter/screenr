@@ -69,9 +69,9 @@ intevals along with the overly optimistic in-sample ROC curve.
 }
 \examples{
 \dontrun{
-attach(uniobj2)
 plot(uniobj2)
 }
+
 }
 \references{
 Fawcett T. An introduction to ROC analysis. Pattern Recognition Letters. 2006.

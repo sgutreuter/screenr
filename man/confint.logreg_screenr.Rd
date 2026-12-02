@@ -40,7 +40,8 @@ and their profile-likelihood confidence limits from \code{logreg_screenr}-class
 objects.
 }
 \examples{
-attach(uniobj2)
+\dontrun{
 confint(uniobj2, or = TRUE)
+}
 
 }

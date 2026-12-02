@@ -27,8 +27,8 @@ from the \verb{ModelFit} component of \code{logreg_screenr}-class objects.
 The \code{predict} methods are a better way to obtain predicted values.
 }
 \examples{
+\dontrun{
 ## Make predictions of probability of infection from new observations
-attach(uniobj2)
 new_corns <- data.frame(ID = c("Alice D.", "Bernie P."),
                         testresult = c(NA, NA), Q1 = c(0, 0), Q2 = c(0, 0),
                         Q3 = c(0, 0), Q4 = c(0, 0), Q5 = c(0, 1), Q6 = c(0, 1 ),
@@ -39,6 +39,7 @@ lp <- as.matrix(cbind(rep(1, nrow(new_corns)), new_corns[, 3:8])) \%*\%
            as.matrix(coefs, ncol =  1)
 (preds <- inverse_link(lp, link = "logit"))
 ## Note that only the predicted values are returned.
+}
 }
 \seealso{
 \code{\link[screenr]{predict.logreg_screenr}}

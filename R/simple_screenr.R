@@ -95,9 +95,9 @@
 #' @export
 simple_screenr <- function(formula, data,
                            partial_auc = c(0.9, 1.0),
-                          partial_auc_focus = "sensitivity",
-                          partial_auc_correct = TRUE,
-                          conf_level = 0.95) {
+                           partial_auc_focus = "sensitivity",
+                           partial_auc_correct = TRUE,
+                           conf_level = 0.95) {
     warning("WARNING! WARNING! WARNING! simple_screenr is suboptimal and is provided only for comparison with other methods.")
     mf <- match.call(expand.dots = FALSE)
     call <- match.call( )

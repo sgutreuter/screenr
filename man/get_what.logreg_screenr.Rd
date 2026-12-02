@@ -58,7 +58,6 @@ containing the in-sample (overly optimistic) receiver-operating characteristic.}
 }
 \examples{
 \dontrun{
-attach(uniobj2)
 ## Get and print cross-validated sensitivities and specificities at
 ##   thresholds for the local maxima of the ROC curve
 myROCci <- get_what(from = uniobj2, what = "ROCci")

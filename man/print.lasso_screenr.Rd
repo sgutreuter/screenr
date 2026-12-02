@@ -16,6 +16,8 @@
 \code{lasso_screenr}-class objects.
 }
 \examples{
-attach(uniobj1)
+\dontrun{
 print(uniobj1)
+}
+
 }

@@ -2,15 +2,15 @@ Package: screenr
 Type: Package
 Title: Construction of Binary Test-Screening Rules
 Version: 0.6.1
-Date: 2026-11-25
+Date: 2026-12-02
 Authors@R:
 	person(given = "Steve",
 		family ="Gutreuter",
 		email = "sgutreuter@gmail.com",
 		role = c("aut", "cre"),
 		comment = c(ORCID = "0000-0002-0733-2900"))
-Depends: R(>= 3.5.0)
-Imports: glmpath, geepack, pROC, dplyr, scales, stringr, epiR, magrittr
+Depends: R(>= 4.1.0)
+Imports: glmpath, geepack, pROC, dplyr, scales, stringr, epiR
 Description: Package screenr enables easy development and validation
     of diagnostic test screening tools. It is designed to enable those
     with only a basic familiarity with R to develop, validate and
@@ -35,6 +35,7 @@ BugReports: https://github.com/sgutreuter/screenr/issues
 LazyData: true
 Suggests:
     rmarkdown,
-    knitr
+    knitr,
+    tidyverse
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

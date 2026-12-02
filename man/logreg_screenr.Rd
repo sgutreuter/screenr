@@ -119,6 +119,7 @@ uniobj2 <- logreg_screenr(testresult ~ Q1 + Q2 + Q3 + Q5 + Q6 + Q7,
 methods(class = class(uniobj2))
 summary(uniobj2)
 }
+
 }
 \references{
 Kim J-H. Estimating classification error rate: Repeated cross-validation, repeated

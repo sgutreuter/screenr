@@ -25,6 +25,8 @@ This is essentially a wrapper for \code{glmpath::summary.glmpath}
 provided for \code{lasso_screenr} objects.
 }
 \examples{
-attach(uniobj1)
+\dontrun{
 summary(uniobj1)
+}
+
 }

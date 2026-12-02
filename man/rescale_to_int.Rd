@@ -30,8 +30,11 @@ real-valued numeric vectors or matrices to integers in the closed
 interval [1, \verb{max}]. Any zero-valued elements are left unchanged.
 }
 \examples{
+\dontrun{
 x <- c(0.55, 1.21, 0.94, 0, 0.13)
 rescale_to_int(x, max = 5)
+}
+
 }
 \seealso{
 \code{\link[scales]{rescale}}

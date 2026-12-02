@@ -130,6 +130,7 @@ methods(class = class(uniobj3)[1])
 methods(class = class(uniobj3)[2])
 summary(uniobj3)
 }
+
 }
 \references{
 Liang K-Y, Zeger SL. Longitudinal data analysis using generalized linear

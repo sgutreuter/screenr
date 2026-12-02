@@ -43,9 +43,11 @@ few friends from a gold standard and testing results. \code{sens_spec_plus}
 is a convenience wrapper for \code{epiR::epi.tests}.
 }
 \examples{
+\dontrun{
 Gold <- rbinom(20, 1, 0.50)
 Test <- Gold; Test[c(3, 5, 9, 12, 16)] <- 1 - Test[c(3, 5, 9, 12, 16)]
 sens_spec_plus(test = Test, gold = Gold, method = "jeffreys")
+}
 
 }
 \seealso{

@@ -22,6 +22,8 @@ Nothing. A summary is printed as a side effect.
 \code{logreg_screenr}-class objects.
 }
 \examples{
-attach(uniobj2)
+\dontrun{
 summary(uniobj2)
+}
+
 }

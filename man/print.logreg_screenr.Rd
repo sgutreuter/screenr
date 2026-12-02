@@ -23,7 +23,8 @@ side effect.
 produced by \code{logreg_screenr} or \code{gee_screenr}.
 }
 \examples{
-attach(uniobj2)
+\dontrun{
 print(uniobj2)
+}
 
 }

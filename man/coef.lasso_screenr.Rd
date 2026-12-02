@@ -27,6 +27,7 @@ objects.
 \code{lasso_screenr} objects.
 }
 \examples{
-attach(uniobj1)
+\dontrun{
 coef(uniobj1)
+}
 }

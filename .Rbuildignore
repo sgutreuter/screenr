@@ -7,8 +7,11 @@
 ^maintenance$
 ^auto$
 ^Tutorial_Example.html$
+^README.html$
 ### Emacs working files
 ^\.\#*$
 
 #^screenr_0.6.1.pdf$
 #^screenr_Tutorial.pdf$
+^doc$
+^Meta$

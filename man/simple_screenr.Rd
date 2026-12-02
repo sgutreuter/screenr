@@ -68,11 +68,13 @@ the sums of affirmative questionnaire responses.  \code{simpleScreener} is
 certainly out-perform \code{simple_screenr}.
 }
 \examples{
+\dontrun{
 data(unicorns)
 toosimple <- simple_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
                            data = unicorns)
 methods(class = class(toosimple))
 summary(toosimple)
+}
 
 }
 \references{

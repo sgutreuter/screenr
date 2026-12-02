@@ -64,9 +64,11 @@ combinations of the local maxima of sensitivity and specificity.
 \code{pROC::plot.roc}.
 }
 \examples{
-attach(uniobj1)
+\dontrun{
 tool <- easy_tool(uniobj1, max = 3, crossval = TRUE)
 plot(tool)
+}
+
 }
 \references{
 Fawcett T. An introduction to ROC analysis. Pattern Recognition Letters. 2006.

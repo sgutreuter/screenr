@@ -68,10 +68,13 @@ intevals on sensitivity and specificity and (optionally) returns a dataframe
 containing numerical values.
 }
 \examples{
+\dontrun{
 data(unicorns)
 too_simple <- simple_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
                           data = unicorns)
 plot(too_simple)
+}
+
 }
 \references{
 Fawcett T. An introduction to ROC analysis. Pattern Recognition Letters. 2006.

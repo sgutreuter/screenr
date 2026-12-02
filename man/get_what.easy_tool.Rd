@@ -60,7 +60,6 @@ are the sums of the products of the binary question responses and their
 }
 \examples{
 \dontrun{
-attach(uniobj1)
 tool <- easy_tool(uniobj1, max = 3, crossval = TRUE)
 ## Get and print sensitivities and specificities at thresholds for the
 ##   local maxima of the ROC curve

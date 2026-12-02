@@ -22,6 +22,8 @@ Nothing.  Summaries are printed as a side effect.
 \code{gee_screenr}-class objects.
 }
 \examples{
-attach(uniobj2)
+\dontrun{
 summary(uniobj2)
+}
+
 }

@@ -62,7 +62,6 @@ containing the in-sample (overly optimistic) receiver-operating characteristic.}
 }
 \examples{
 \dontrun{
-attach(uniobj1)
 ## Plot the coefficient paths
 pathobj <- get_what(from = uniobj1, what = "glmpathObj", model = "minAIC")
 plot(pathobj)

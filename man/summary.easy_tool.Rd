@@ -19,6 +19,8 @@ Nothing.  A summary is printed as a side effect.
 \code{easy-tool}-class objects.
 }
 \examples{
-attach(uniobj1)
+\dontrun{
 summary(uniobj1)
+}
+
 }

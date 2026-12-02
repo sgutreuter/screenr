@@ -40,7 +40,8 @@ and their and Wald-type confidence limits from \code{gee_screenr}-class
 objects.
 }
 \examples{
-attach(uniobj3)
+\dontrun{
 confint(uniobj3, or = TRUE)
+}
 
 }

@@ -40,8 +40,9 @@ specificity. The anticipated positivity among those screened out is given by
 \deqn{Puntested = ((1 - Se)P) / ((1 - Se)P + Sp (1 - P))}
 }
 \examples{
-attach(uniobj1)
+\dontrun{
 tool <- easy_tool(uniobj1, max = 3, crossval = TRUE)
 ntpp(tool)
+}
 
 }

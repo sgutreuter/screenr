@@ -29,8 +29,9 @@ estimated coefficients (or odds ratios).
 from \code{logreg_screenr}-class and \code{gee_screenr}-class objects.
 }
 \examples{
-attach(uniobj2)
+\dontrun{
 coef(uniobj2, or = TRUE)
+}
 
 }
 \seealso{

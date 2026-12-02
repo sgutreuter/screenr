@@ -72,9 +72,9 @@ intevals along with the overly optimistic in-sample ROC curve.
 }
 \examples{
 \dontrun{
-attach(uniobj1)
 plot(uniobj1, model = "minAIC")
 }
+
 }
 \references{
 Fawcett T. An introduction to ROC analysis. Pattern Recognition Letters. 2006.

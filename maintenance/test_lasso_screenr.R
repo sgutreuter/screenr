@@ -44,13 +44,13 @@ new_corns <- data.frame(ID = c("Alice D.", "Bernie P."),
 ## Create and save a lasso_screenr object
 #################################################################################
 ##debugonce(lasso_screenr)
-uniobj1 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
+uniobj2 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
                          data = unicorns, Nfolds = 10, seed = 123,
                          partial_auc = c(0.8, 1),
                          partial_auc_focus = "sensitivity",
                          partial_auc_correct = TRUE,
                          conf_level = 0.95)
-##save(uniobj1, file = file.path(datapath, "uniobj1.rda"), compress = "xz")
+##save(uniobj2, file = file.path(datapath, "uniobj2.rda"), compress = "xz")
 #################################################################################
 ## Methods testing
 #################################################################################

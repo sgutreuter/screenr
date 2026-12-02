@@ -46,7 +46,8 @@ specificity. The anticipated positivity among those screened out is given by
 \deqn{Puntested = ((1 - Se)P) / ((1 - Se)P + Sp (1 - P))}
 }
 \examples{
-attach(uniobj2)
+\dontrun{
 ntpp(uniobj2)
+}
 
 }

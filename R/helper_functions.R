@@ -221,16 +221,15 @@ roc_ci <- function(object, bootreps = 4000, conf_level = 0.95,
 #' containing only those rows for which specificity was the maximum for each
 #' unique value of sensitivity.
 #'
-#' @import magrittr
 #' @importFrom dplyr group_by summarise arrange desc right_join distinct
 se_sp_max <- function(object) {
     stopifnot(is.data.frame(object))
     stopifnot(all(c("sensitivities", "specificities") %in% names(object)))
     sensitivities <- specificities <- NULL
     object <- dplyr::distinct(object)
-    mxse <- object %>%
-        dplyr::group_by(sensitivities) %>%
-        dplyr::summarise(specificities = max(specificities)) %>%
+    mxse <- object |>
+        dplyr::group_by(sensitivities) |>
+        dplyr::summarise(specificities = max(specificities)) |>
         dplyr::arrange(dplyr::desc(sensitivities))
     dplyr::right_join(object, mxse)
 }
