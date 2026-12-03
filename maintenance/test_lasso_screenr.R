@@ -11,7 +11,7 @@
 library(stringr)
 library(glmpath)
 library(pROC)
-##library(screenr)
+library(screenr)
 #################################################################################
 ## Set paths and working directory
 #################################################################################
@@ -55,9 +55,9 @@ uniobj2 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
 ## Methods testing
 #################################################################################
 ## summary
-summary(uniobj1)
+summary(uniobj2)
 ## coef
-coef(uniobj1)
+coef(uniobj2)
 coef(uniobj1, or = TRUE, intercept = FALSE)
 ## getWhat
 pathobj <- get_what(from = uniobj1, what = "glmpathObj", model = "minAIC")
