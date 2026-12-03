@@ -29,7 +29,7 @@ Open an R session and do:
 
 ``` r
 # install.packages("pak")
-pak::pkg_install("sgutreuter/screenr")
+pak::pkg_install("sgutreuter/screenr", upgrade = TRUE)
 ```
 
 **or**
@@ -56,6 +56,7 @@ The tutorial is recommended for first-time users:
 ``` r
     library(screenr)
     vignette("screenr_Tutorial", package = "screenr")
+#> Warning: vignette 'screenr_Tutorial' not found
 ```
 
 ## Bug reports
