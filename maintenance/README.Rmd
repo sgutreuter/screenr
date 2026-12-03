@@ -39,7 +39,7 @@ Open an R session and do:
 
 ```r
 # install.packages("pak")
-pak::pkg_install("sgutreuter/screenr")
+pak::pkg_install("sgutreuter/screenr", upgrade = TRUE)
 ```
 **or**
 

@@ -44,7 +44,7 @@ new_corns <- data.frame(ID = c("Alice D.", "Bernie P."),
 ## Create and save a lasso_screenr object
 #################################################################################
 ##debugonce(lasso_screenr)
-uniobj2 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
+uniobj1 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
                          data = unicorns, Nfolds = 10, seed = 123,
                          partial_auc = c(0.8, 1),
                          partial_auc_focus = "sensitivity",
@@ -55,9 +55,9 @@ uniobj2 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
 ## Methods testing
 #################################################################################
 ## summary
-summary(uniobj2)
+summary(uniobj1)
 ## coef
-coef(uniobj2)
+coef(uniobj1)
 coef(uniobj1, or = TRUE, intercept = FALSE)
 ## getWhat
 pathobj <- get_what(from = uniobj1, what = "glmpathObj", model = "minAIC")

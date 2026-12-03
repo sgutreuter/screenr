@@ -109,13 +109,15 @@ pdf_man_result <- system2("R", args = c("CMD", "Rd2pdf", "--no-clean",
 ## Install screenr from the source tree (when needed)
 #################################################################################
 if("package:screenr" %in% search( )) detach("package:screenr")
-pak::pak(pkgpath)
+pak::pak_cleanup()
+pak::pak(pkgpath, upgrade = TRUE)
 
 #################################################################################
 ## Install screenr from GitHub (when needed)
 #################################################################################
 if("package:screenr" %in% search( )) detach("package:screenr")
-pak::pkg_install("sgutreuter/screenr")
+pak::pak_cleanup()
+pak::pkg_install("sgutreuter/screenr", upgrade = TRUE)
 
 #################################################################################
 ## Reload screenr (when needed)
