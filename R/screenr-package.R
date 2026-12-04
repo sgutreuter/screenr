@@ -1,13 +1,3 @@
-<<<<<<< HEAD
-#' @keywords internal
-"_PACKAGE"
-
-## usethis namespace: start
-## usethis namespace: end
-
-## mockable bindings: start
-## mockable bindings: end
-=======
 #' screenr Package
 #'
 #' @description
@@ -75,5 +65,4 @@
 #'
 #' @name screenr
 #' @author Steve Gutreuter: \email{sgutreuter@gmail.com}
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 NULL

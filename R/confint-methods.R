@@ -66,9 +66,6 @@ confint.logreg_screenr <- function(object, ..., intercept =  TRUE, or = FALSE,
     row.names(result) <- NULL
     result
 }
-<<<<<<< HEAD
-
-
 
 ## Function confint.gee_screenr
 ##
@@ -127,5 +124,3 @@ confint.gee_screenr <- function(object, ..., intercept =  TRUE, or = FALSE,
     ucl <- round(ucl, digits = digits)
     data.frame(estimate = estimate, lcl = lcl, ucl = ucl)
 }
-=======
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4

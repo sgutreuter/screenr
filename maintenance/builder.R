@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 #################################################################################
-=======
-################################################################################
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 ##     R Script: builder.R
 ##
 ##      Package: screenr
@@ -11,21 +7,14 @@
 ##
 ##       Author: Steve Gutreuter
 ##               E-mail:  sgutreuter@gmail.gov
-<<<<<<< HEAD
 #################################################################################
 library(devtools)
 library(pak)
-=======
-################################################################################
-rm(list =  ls())
-
 library(devtools)
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 library(roxygen2)
 library(rmarkdown)
 library(knitr)
 library(tools)
-<<<<<<< HEAD
 ## library(screenr)
 
 rm(list =  ls())  ## Clear the deck for safety (always)
@@ -33,19 +22,11 @@ rm(list =  ls())  ## Clear the deck for safety (always)
 pkgpath <- file.path(Sys.getenv("DEVEL"), "screenr" )
 codepath <- file.path(pkgpath, "R")
 workpath <- file.path(Sys.getenv("DEVEL" ), "screenr/maintenance")
-=======
-library(qpdf)
-
-pkgpath <- file.path(Sys.getenv("DEVEL"), "screenr" )
-codepath <- file.path(pkgpath, "R")
-workpath <- file.path(pkgpath, "maintenance")
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 manpath <- file.path(pkgpath, "man")
 datapath <- file.path(pkgpath, "data")
 setwd(pkgpath)
 
 #################################################################################
-<<<<<<< HEAD
 ## Verify whether or not screenr is attached, and detach it if it is (always)
 #################################################################################
 if("package:screenr" %in% search( )) detach("package:screenr")
@@ -82,14 +63,12 @@ devtools::check(vignettes = FALSE, manual = FALSE)
 
 #################################################################################
 ## Compile the vignette (when needed)
-=======
 ## Simulate package loading
 #################################################################################
 ##load_all(pkgpath)
 
 #################################################################################
 ## Compile the vignette
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 demo_ <- file.path(pkgpath, "vignettes/screenr_Tutorial.Rmd")
 ## refs <- read.bib(file.path(pkgpath, "vignettes/screenr_refs.bib")
@@ -97,7 +76,6 @@ demo_ <- file.path(pkgpath, "vignettes/screenr_Tutorial.Rmd")
 rmarkdown::render(input = demo_)
 
 #################################################################################
-<<<<<<< HEAD
 ## Build vignettes (when needed)
 #################################################################################
 pak::local_install_dev_deps()
@@ -106,7 +84,6 @@ devtools::build_vignettes( )
 #################################################################################
 ## Create PDF version of the vignette (when needed)
 ##
-=======
 ## Always (re)generate NAMESPACE and documentation, and then check package from
 ## source tree
 #################################################################################
@@ -121,12 +98,10 @@ devtools::check()
 devtools::check(vignettes = FALSE )
 devtools::build_vignettes( )
 #################################################################################
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 ## NOTE: To build the PDF version of the vignette, see
 ##       ~/Devel/screenr_maintenance/vignettes/screenr_Tutorial.Rnw.
 ##       Yes, the duplication is awkward and Rmarkdown is deficient!
 #################################################################################
-<<<<<<< HEAD
 
 #################################################################################
 ## Build README.md (when needed)
@@ -165,7 +140,6 @@ pak::pkg_install("sgutreuter/screenr")
 
 #################################################################################
 ## Reload screenr (when needed)
-=======
 #################################################################################
 ## Build README.md
 #################################################################################
@@ -191,15 +165,10 @@ devtools::install_github("sgutreuter/screenr", ref = "master", force = TRUE,
                          build_vignettes = TRUE, build_manual = TRUE)
 #################################################################################
 ## Reload screenr (if needed)
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 reload("screenr")
 
 #################################################################################
-<<<<<<< HEAD
-## Remove screenr package (when needed)
-=======
 ## Remove screenr package
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 ##remove.packages("screenr")

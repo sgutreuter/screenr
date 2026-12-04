@@ -141,9 +141,6 @@ nnt_ <- function(dframe) {
 <<<<<<< HEAD
 rescale_to_int <- function(x, max, colwise = TRUE) {
     if(any(x < 0) | max <= 0) stop("Elements of x must be non-negative")
-=======
-rescale_to_int <- function(x, max, colwise = TRUE){
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
     if(!(is.vector(x) | is.matrix(x))) stop("x must be a vector or matrix")
     if(any(x < 0) | max <= 0) stop("Elements of x must be non-negative")
     if(is.matrix(x)) {

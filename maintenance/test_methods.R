@@ -8,15 +8,10 @@
 ##     WRITTEN BY: Steve Gutreuter
 ##                 E-mail:  sgutreuter@gmail.gov
 #################################################################################
-<<<<<<< HEAD
 library(stringr)
 library(glmpath)
 library(pROC )
 library(screenr)
-#################################################################################
-## Set paths and working directory
-=======
-library(devtools)
 #################################################################################
 ## Set paths and working directory
 #################################################################################
@@ -27,7 +22,6 @@ datapath <- file.path(Sys.getenv("DEVEL"), "screenr/data")
 setwd(workpath)
 
 #################################################################################
-<<<<<<< HEAD
 ## Source the screenr R code and load the unicorns data
 #################################################################################
 source(file.path(codepath, "lasso_screenr.R"))
@@ -47,7 +41,6 @@ load(file.path(datapath, "unicorns.rda"))
 load(file.path(datapath, "uniobj1.rda"))
 load(file.path(datapath, "uniobj2.rda"))
 load(file.path(datapath, "val_data.rda"))
-=======
 ## Simulate loading the screenr package
 #################################################################################
 devtools::load_all()
@@ -55,7 +48,6 @@ attach(unicorns)
 attach(uniobj1.rda)
 attach(uniobj2)
 attach(val_data.rda)
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 
 #################################################################################
 ## coef methods
@@ -69,11 +61,6 @@ coef(uniobj2)
 coef(uniobj2, or = TRUE)
 coef(uniobj2, or = TRUE, conf_level = 0.9)
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 ## plot methods
 #################################################################################

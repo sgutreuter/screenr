@@ -82,12 +82,8 @@ plot.easy_tool <- function(x, ..., plot_ci = TRUE,
                            partial_auc = c(0.9, 1),
                            partial_auc_focus = c("sensitivity", "specificity"),
                            partial_auc_correct = TRUE,
-<<<<<<< HEAD
-                           type = c("l", "S")) {
-=======
                            reuse_auc = FALSE,
                            type = c("l", "S")){
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
     stopifnot(conf_level > 0 & conf_level < 1)
     type = match.arg(type)
     partial_auc_focus = match.arg(partial_auc_focus)

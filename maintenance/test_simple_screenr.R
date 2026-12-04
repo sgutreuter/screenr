@@ -8,7 +8,6 @@
 ##     WRITTEN BY: Steve Gutreuter
 ##                 E-mail:  sgutreuter@gmail.gov
 #################################################################################
-<<<<<<< HEAD
 
 #################################################################################
 ## Set paths and working directory
@@ -34,8 +33,6 @@ source(file.path(codepath, "plot-methods.R"))
 source(file.path(codepath, "print-methods.R"))
 source(file.path(codepath, "summary-methods.R"))
 load(file.path(datapath, "unicorns.rda"))
-=======
-library(devtools)
 
 ################################################################################
 ## Set paths and working directory
@@ -49,7 +46,6 @@ setwd(workpath)
 #################################################################################
 devtools::load_all()
 attach(unicorns)
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 ## or attach the package
 #################################################################################

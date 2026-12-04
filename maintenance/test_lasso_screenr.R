@@ -11,11 +11,8 @@
 library(stringr)
 library(glmpath)
 library(pROC)
-<<<<<<< HEAD
 ##library(screenr)
-=======
 library(devtools)
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 ## Set paths and working directory
 #################################################################################
@@ -25,7 +22,6 @@ datapath <- file.path(Sys.getenv("DEVEL"), "screenr/data")
 setwd(workpath)
 
 #################################################################################
-<<<<<<< HEAD
 ## Source the screenr R code and load the unicorns data
 #################################################################################
 source(file.path(codepath, "lasso_screenr.R"))
@@ -38,12 +34,10 @@ source(file.path(codepath, "predict-methods.R"))
 source(file.path(codepath, "get_what-methods.R"))
 source(file.path(codepath, "helper_functions.R"))
 load(file.path(datapath, "unicorns.rda"))
-=======
 ## Simulate loading the screenr package
 #################################################################################
 devtools::load_all()
 attach(unicorns)
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 ## Create new data for prediction
 #################################################################################
@@ -55,19 +49,9 @@ new_corns <- data.frame(ID = c("Alice D.", "Bernie P."),
 ## Create and save a lasso_screenr object
 #################################################################################
 ##debugonce(lasso_screenr)
-<<<<<<< HEAD
-uniobj2 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
-                         data = unicorns, Nfolds = 10, seed = 123,
-                         partial_auc = c(0.8, 1),
-                         partial_auc_focus = "sensitivity",
-                         partial_auc_correct = TRUE,
-                         conf_level = 0.95)
-##save(uniobj2, file = file.path(datapath, "uniobj2.rda"), compress = "xz")
-=======
 uniobj1 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
                          data = unicorns, Nfolds = 10, seed = 123)
 ##save(uniobj1, file = file.path(datapath, "uniobj1.rda"), compress = "xz")
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 #################################################################################
 ## Methods testing
 #################################################################################
