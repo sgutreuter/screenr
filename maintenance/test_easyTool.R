@@ -11,10 +11,8 @@
 library(stringr)
 library(glmpath)
 library(pROC )
-library(devtools)
 #################################################################################
 ## Set paths and working directory
-#################################################################################
 codepath <- file.path(Sys.getenv("DEVEL"), "screenr/R")
 workpath <- file.path(Sys.getenv("DEVEL"), "screenr/maintenance")
 datapath <- file.path(Sys.getenv("DEVEL"), "screenr/data")
@@ -35,12 +33,6 @@ load(file.path(datapath, "unicorns.rda"))
 load(file.path(datapath, "uniobj1.rda"))
 load(file.path(datapath, "uniobj2.rda"))
 load(file.path(datapath, "uniobj3.rda"))
-## Simulate loading the screenr package
-#################################################################################
-devtools::load_all()
-attach(unicorns)
-
-
 ## uniobj1 <- lasso_screenr(testresult ~ Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7,
 ##                          data = unicorns, Nfolds = 10, seed = 123)
 ## Test four cases:

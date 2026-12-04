@@ -33,19 +33,6 @@ source(file.path(codepath, "plot-methods.R"))
 source(file.path(codepath, "print-methods.R"))
 source(file.path(codepath, "summary-methods.R"))
 load(file.path(datapath, "unicorns.rda"))
-
-################################################################################
-## Set paths and working directory
-#################################################################################
-codepath <- file.path(Sys.getenv("DEVEL"), "screenr/R")
-workpath <- file.path(Sys.getenv("DEVEL"), "screenr/maintenance")
-datapath <- file.path(Sys.getenv("DEVEL"), "screenr/data")
-setwd(workpath)
-#################################################################################
-## Simulate loading the screenr package
-#################################################################################
-devtools::load_all()
-attach(unicorns)
 #################################################################################
 ## or attach the package
 #################################################################################

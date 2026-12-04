@@ -14,8 +14,6 @@ library(pROC )
 library(screenr)
 #################################################################################
 ## Set paths and working directory
-#################################################################################
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 codepath <- file.path(Sys.getenv("DEVEL"), "screenr/R")
 workpath <- file.path(Sys.getenv("DEVEL"), "screenr/maintenance")
 datapath <- file.path(Sys.getenv("DEVEL"), "screenr/data")
@@ -41,13 +39,6 @@ load(file.path(datapath, "unicorns.rda"))
 load(file.path(datapath, "uniobj1.rda"))
 load(file.path(datapath, "uniobj2.rda"))
 load(file.path(datapath, "val_data.rda"))
-## Simulate loading the screenr package
-#################################################################################
-devtools::load_all()
-attach(unicorns)
-attach(uniobj1.rda)
-attach(uniobj2)
-attach(val_data.rda)
 
 #################################################################################
 ## coef methods
@@ -60,6 +51,8 @@ lmobj <- get_what(uniobj2, what = "ModelFit")
 coef(uniobj2)
 coef(uniobj2, or = TRUE)
 coef(uniobj2, or = TRUE, conf_level = 0.9)
+
+
 
 #################################################################################
 ## plot methods

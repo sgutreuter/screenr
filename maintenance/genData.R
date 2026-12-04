@@ -6,7 +6,7 @@
 ##    DESCRIPTION: Generate the unicorn data
 ##
 ##     WRITTEN BY: Steve Gutreuter
-##                 E-mail:  sgutreuter@gmail.gov
+##                 E-mail:  sgutreuter@gmail.com
 #################################################################################
 library(tidyverse)
 ## Set paths and working directory
@@ -48,9 +48,6 @@ unicorns <- unicorns %>%
     mutate(clinic = sample(1:20, size = dim(unicorns)[1], replace = TRUE)) %>%
     select(clinic, ID, Q1, Q2, Q3, Q4, Q5, Q6, Q7, testresult) %>%
     arrange(clinic, ID)
-#################################################################################
-parms1 <- c(-7.5, 2.5, 1.5, 2.75, 0.01, 1.5, 0.75, 1.2)
-unicorns <- unimaker(N = 6000, parms =  parms1, seed = 999)
 mean(unicorns$testresult)
 save(unicorns, file = file.path(datapath, "unicorns.rda"))
 #################################################################################

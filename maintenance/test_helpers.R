@@ -12,7 +12,12 @@ library(stringr)
 ##library(glmpath)
 library(screenr)
 library(dplyr)
-
+#################################################################################
+## Set paths and working directory
+codepath <- file.path(Sys.getenv("DEVEL"), "screenr/R")
+workpath <- file.path(Sys.getenv("DEVEL"), "screenr/maintenance")
+datapath <- file.path(Sys.getenv("DEVEL"), "screenr/data")
+setwd(workpath)
 #################################################################################
 ## Source the screenr R code and load the unicorns data
 #################################################################################
@@ -21,20 +26,6 @@ source(file.path(codepath, "get_what-methods.R") )
 load(file.path(datapath, "unicorns.rda"))
 load(file.path(datapath, "uniobj1.rda"))
 load(file.path(datapath, "uniobj2.rda"))
-#################################################################################
-## Set paths and working directory
-#################################################################################
-basepath <- file.path(Sys.getenv("DEVEL"), "screenr")
-codepath <- file.path(basepath, "R")
-workpath <- file.path(basepath, "maintenance")
-datapath <- file.path(basepath, "data")
-setwd(workpath)
-
-#################################################################################
-## Simulate loading the screenr package
-#################################################################################
-devtools::load_all()
-attach(unicorns)
 #################################################################################
 ## inverse_link
 #################################################################################
@@ -55,11 +46,11 @@ rescale_to_int(x, max = 5)
 #################################################################################
 ## roc_ci     NOTE: roc_ci is called from get_what( , what = "ROCci")
 #################################################################################
-(rocci <- get_what(from = uniobj2, what = "ROCci",  model = "minAIC" ))
+get_what(from = uniobj2, what = "ROCci",  model = "minAIC" )
+
 debugonce(get_what.lasso_screenr)
 debugonce(roc_ci )
-aroc <- get_what(from = uniobj2, what = "cvROC",  model = "minAIC" )
-(rocci <- roc_ci(aroc))
+(aroc <- get_what(from = uniobj1, what = "ROCci",  model = "minAIC" ))
 #################################################################################
 ## se_sp_max
 #################################################################################

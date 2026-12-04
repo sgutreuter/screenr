@@ -30,29 +30,14 @@ source(file.path(codepath, "predict-methods.R"))
 source(file.path(codepath, "get_what-methods.R"))
 source(file.path(codepath, "helper_functions.R"))
 load(file.path(datapath, "unicorns.rda"))
-load(file.path(datapath, "uniobj2.rda" ))
-
-library(devtools)
-#################################################################################
-## Set paths and working directory
-#################################################################################
-codepath <- file.path(Sys.getenv("DEVEL"), "screenr/R")
-workpath <- file.path(Sys.getenv("DEVEL"), "screenr/maintenance")
-datapath <- file.path(Sys.getenv("DEVEL"), "screenr/data")
-setwd(workpath)
-
-#################################################################################
-## Simulate loading the screenr package
-#################################################################################
-devtools::load_all()
-attach(unicorns)
+load(file.path(datapath, "uniobj2.rda" ) )
 
 #################################################################################
 ## Create and save a logreg_screenr object
 #################################################################################
 uniobj2 <- logreg_screenr(testresult ~ Q1 + Q2 + Q3 + Q5 + Q6 + Q7,
                           data = unicorns, link = "logit", Nfolds = 10)
-save(uniobj2, file = file.path(datapath, "uniobj2.rda"), compress = "xz")
+##save(uniobj2, file = file.path(datapath, "uniobj2.rda"), compress = "xz")
 coef(uniobj2)
 
 #################################################################################

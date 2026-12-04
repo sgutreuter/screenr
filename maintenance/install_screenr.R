@@ -12,7 +12,7 @@ library(devtools)
 
 pkgpath <- file.path(Sys.getenv("DEVEL"), "screenr" )
 codepath <- file.path(pkgpath, "R")
-workpath <- file.path(pkgpath, "maintenance")
+workpath <- file.path(Sys.getenv("DEVEL" ), "screenr_maintenance")
 manpath <- file.path(pkgpath, "man")
 datapath <- file.path(pkgpath, "data")
 setwd(pkgpath)
