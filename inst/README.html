@@ -624,7 +624,7 @@ fraction) and specificity (true negative fraction).</p>
 in an R session</h3>
 <p>Open an R session and do:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># install.packages(&quot;pak&quot;)</span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pkg_install</span>(<span class="st">&quot;sgutreuter/screenr&quot;</span>)</span></code></pre></div>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pkg_install</span>(<span class="st">&quot;sgutreuter/screenr&quot;</span>, <span class="at">upgrade =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <p><strong>or</strong></p>
 <h3 id="download-and-install-from-a-command-line">Download and install
 from a command line</h3>
@@ -641,7 +641,8 @@ screenr directory.</p></li>
 <h2 id="getting-started">Getting started</h2>
 <p>The tutorial is recommended for first-time users:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>    <span class="fu">library</span>(screenr)</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>    <span class="fu">vignette</span>(<span class="st">&quot;screenr_Tutorial&quot;</span>, <span class="at">package =</span> <span class="st">&quot;screenr&quot;</span>)</span></code></pre></div>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>    <span class="fu">vignette</span>(<span class="st">&quot;screenr_Tutorial&quot;</span>, <span class="at">package =</span> <span class="st">&quot;screenr&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; Warning: vignette &#39;screenr_Tutorial&#39; not found</span></span></code></pre></div>
 <h2 id="bug-reports">Bug reports</h2>
 <p><a href="https://github.com/sgutreuter/screenr/issues">https://github.com/sgutreuter/screenr/issues</a></p>
 

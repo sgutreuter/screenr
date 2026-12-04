@@ -2,10 +2,7 @@
 
 S3method(coef,lasso_screenr)
 S3method(coef,logreg_screenr)
-<<<<<<< HEAD
 S3method(confint,gee_screenr)
-=======
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 S3method(confint,logreg_screenr)
 S3method(get_what,easy_tool)
 S3method(get_what,lasso_screenr)
@@ -34,6 +31,7 @@ S3method(summary,lasso_screenr)
 S3method(summary,logreg_screenr)
 S3method(summary,simple_screenr)
 export(easy_tool)
+export(gee_screenr)
 export(get_what)
 export(inverse_link)
 export(lasso_screenr)
@@ -43,6 +41,7 @@ export(rescale_to_int)
 export(roc_ci)
 export(sens_spec_plus)
 export(simple_screenr)
+import(geepack)
 import(glmpath)
 import(pROC)
 importFrom(dplyr,
@@ -62,7 +61,6 @@ importFrom(graphics,
   plot
 )
 importFrom(scales,rescale)
-<<<<<<< HEAD
 importFrom(stats,
   binomial,
   coef,
@@ -76,15 +74,4 @@ importFrom(stats,
   qnorm,
   vcov
 )
-=======
-importFrom(stats,binomial)
-importFrom(stats,coef)
-importFrom(stats,complete.cases)
-importFrom(stats,confint)
-importFrom(stats,glm)
-importFrom(stats,model.frame)
-importFrom(stats,model.response)
-importFrom(stats,pnorm)
-importFrom(stats,predict)
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 importFrom(stringr,str_split)

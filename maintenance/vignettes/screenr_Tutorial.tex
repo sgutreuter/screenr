@@ -14,12 +14,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \documentclass[11pt]{report}
 \usepackage[numbers]{natbib}
-<<<<<<< HEAD
 \usepackage{amsmath,amssymb,amsfonts,textcomp,bm}
-=======
-%%\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{textcomp}
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 \usepackage[font={footnotesize},labelfont={bf},labelsep=period]{caption}
 \usepackage[utf8x]{inputenc}
 \usepackage{hyperref}
@@ -85,7 +80,6 @@
 
 \section*{Introduction}
 
-<<<<<<< HEAD
 The \textsf{screenr} package eases the development and validation of
 pre-testing screening tools of the sort reviewed by Clemens et
 al\citep{Clemens+al2020}, but is applicable to any test-screening
@@ -109,31 +103,6 @@ Therefore one might choose to re-fit the model selected by
 regularization using maximum-likelihood estimation.  Model performance
 is evaluated using receiver-operating characteristics (ROC)
 \citep{Fawcett2006,Streiner+Cairney2007,Robin+al2011}.
-=======
-% The \textsf{screenr} package eases the development and validation of
-% pre-testing screening tools of the sort reviewed by Clemens et
-% al\citep{Clemens+al2020}, but is applicable to any test-screening
-% problem. Universal testing for a condition can be impractical if the
-% test procedure is relatively expensive and the condition is rare.
-% Alternatively, testing only those subjects having a sufficiently large
-% probability of testing positive may be viable if a screening procedure
-% can be developed which has an acceptable
-% \href{https://en.wikipedia.org/wiki/Sensitivity_and_specificity}{sensitivity}.
-% That may be possible if easily measured/recorded risk factors for test
-% positivity can be identified.
-
-% This vignette demonstrates the development and validation of such a
-% screening tool using lasso-like \emph{L}1
-% \href{https://towardsdatascience.com/regularization-in-machine-learning-76441ddcf99a}{regularization}\citep{Hastie+al2009}
-% of logistic models, as implemented in the glmpath
-% package\citep{Park+Hastie2007}, and also model fitting using
-% maximum-likelihood estimation.  Regularization enables robust model
-% selection, but the parameter estimates are biased toward zero.
-% Therefore one might choose to re-fit the model selected by
-% regularization using maximum-likelihood estimation.  Model performance
-% is evaluated using receiver-operating characteristics (ROC)
-% \citep{Fawcett2006,Streiner+Cairney2007,Robin+al2011}.
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 
 
 \section*{An (Artificial) Example}
@@ -273,11 +242,7 @@ the fits to all of the data using \emph{k}-fold cross validation.
 R> methods(class = "lasso_screenr")
 \end{Sinput}
 \begin{Soutput}
-<<<<<<< HEAD
 [1] coef     get_what ntpp     plot     predict  print    summary 
-=======
-[1] coef     get_what ntpp     plot     predict  print    summary
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 see '?methods' for accessing help and source code
 \end{Soutput}
 \end{Schunk}
@@ -710,11 +675,7 @@ specifies use of the cross-validated results contained in
 R> methods(class = "easy_tool")
 \end{Sinput}
 \begin{Soutput}
-<<<<<<< HEAD
 [1] get_what ntpp     plot     predict  print    summary 
-=======
-[1] get_what ntpp     plot     predict  print    summary
->>>>>>> 28768ac41e1e635848289fd5d1c39f8119e075d4
 see '?methods' for accessing help and source code
 \end{Soutput}
 \end{Schunk}
